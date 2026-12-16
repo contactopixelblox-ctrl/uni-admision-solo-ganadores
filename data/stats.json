@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-12-16T00:58:50.636741+00:00",
+ "generado_utc": "2026-12-16T15:52:53.504228+00:00",
  "fuente": "https://puntajes.admision.uni.edu.pe/ (publicaciones oficiales UNI)",
  "nota": "Estadísticas agregadas + top 10 por prueba (nombre y puntaje, ya públicos en la fuente oficial UNI). Sin padrones completos.",
  "ciclo_actual": {
@@ -12565,8 +12565,2217 @@
  },
  "proceso_en_curso": {
   "ciclo": "2027-1",
-  "ultima_fecha": "2026-12-16_00Z",
+  "ultima_fecha": "2026-12-16_15Z",
   "publicaciones": {
+   "ien-2027-1-interesado-arquitectura": {
+    "nombre_oficial": "RESULTADOS DEL IEN 2027-1 – INTERESADO ARQUITECTURA",
+    "archivo_fuente": "ien-2027-1-interesado-arquitectura.json",
+    "total": 32,
+    "presentes": 32,
+    "ausentes": 0,
+    "pct_ausentismo": 0.0,
+    "puntajes": {
+     "n": 32,
+     "min": 22.4,
+     "max": 286.6,
+     "media": 151.997,
+     "mediana": 155.95,
+     "desv": 54.119,
+     "p10": 86.74,
+     "p25": 108.675,
+     "p75": 190.45,
+     "p90": 212.11
+    },
+    "histograma": [
+     {
+      "desde": 0,
+      "hasta": 30,
+      "n": 1
+     },
+     {
+      "desde": 30,
+      "hasta": 60,
+      "n": 0
+     },
+     {
+      "desde": 60,
+      "hasta": 90,
+      "n": 2
+     },
+     {
+      "desde": 90,
+      "hasta": 120,
+      "n": 6
+     },
+     {
+      "desde": 120,
+      "hasta": 150,
+      "n": 6
+     },
+     {
+      "desde": 150,
+      "hasta": 180,
+      "n": 8
+     },
+     {
+      "desde": 180,
+      "hasta": 210,
+      "n": 6
+     },
+     {
+      "desde": 210,
+      "hasta": 240,
+      "n": 1
+     },
+     {
+      "desde": 240,
+      "hasta": 270,
+      "n": 1
+     },
+     {
+      "desde": 270,
+      "hasta": 300,
+      "n": 1
+     }
+    ],
+    "top_puntajes": [
+     286.6,
+     254.7,
+     214.0,
+     207.7,
+     203.3,
+     201.9,
+     196.6,
+     193.8,
+     180.4,
+     170.8
+    ],
+    "n_maximo": 1,
+    "top10": [
+     {
+      "puntaje": 286.6,
+      "nombre": "ACUÑA HUARANCCA DANA FABIOLA"
+     },
+     {
+      "puntaje": 254.7,
+      "nombre": "CHALCO ESTRADA GEANPIERE"
+     },
+     {
+      "puntaje": 214.0,
+      "nombre": "CHOQUE CHIPANA DULCE YUANYI"
+     },
+     {
+      "puntaje": 207.7,
+      "nombre": "VERA VARGAS YAMIR RENZO"
+     },
+     {
+      "puntaje": 203.3,
+      "nombre": "MAMANI ACHAHUI ANDRE SETH JOSHUA"
+     },
+     {
+      "puntaje": 201.9,
+      "nombre": "VASQUEZ RONDAN ROSA DAYANA"
+     },
+     {
+      "puntaje": 196.6,
+      "nombre": "MATOS CONDEZO ANGHELO EMERSON"
+     },
+     {
+      "puntaje": 193.8,
+      "nombre": "TITO JARAMILLO LEONEL DALTON"
+     },
+     {
+      "puntaje": 180.4,
+      "nombre": "REYNA VELASQUEZ ARACELI CECILIA"
+     },
+     {
+      "puntaje": 170.8,
+      "nombre": "CHUQUIPIONDO HUACHUA RODRIGO MANUEL"
+     }
+    ]
+   },
+   "ien-2027-1-interesado": {
+    "nombre_oficial": "RESULTADOS DEL IEN 2027-1 – INTERESADO",
+    "archivo_fuente": "ien-2027-1-interesado.json",
+    "total": 662,
+    "presentes": 654,
+    "ausentes": 8,
+    "pct_ausentismo": 1.21,
+    "puntajes": {
+     "n": 654,
+     "min": 12.8,
+     "max": 542.4,
+     "media": 199.512,
+     "mediana": 182.15,
+     "desv": 96.688,
+     "p10": 88.4,
+     "p25": 128.025,
+     "p75": 254.6,
+     "p90": 338.65
+    },
+    "histograma": [
+     {
+      "desde": 0,
+      "hasta": 30,
+      "n": 5
+     },
+     {
+      "desde": 30,
+      "hasta": 60,
+      "n": 16
+     },
+     {
+      "desde": 60,
+      "hasta": 90,
+      "n": 46
+     },
+     {
+      "desde": 90,
+      "hasta": 120,
+      "n": 75
+     },
+     {
+      "desde": 120,
+      "hasta": 150,
+      "n": 72
+     },
+     {
+      "desde": 150,
+      "hasta": 180,
+      "n": 102
+     },
+     {
+      "desde": 180,
+      "hasta": 210,
+      "n": 89
+     },
+     {
+      "desde": 210,
+      "hasta": 240,
+      "n": 63
+     },
+     {
+      "desde": 240,
+      "hasta": 270,
+      "n": 47
+     },
+     {
+      "desde": 270,
+      "hasta": 300,
+      "n": 38
+     },
+     {
+      "desde": 300,
+      "hasta": 330,
+      "n": 29
+     },
+     {
+      "desde": 330,
+      "hasta": 360,
+      "n": 23
+     },
+     {
+      "desde": 360,
+      "hasta": 390,
+      "n": 14
+     },
+     {
+      "desde": 390,
+      "hasta": 420,
+      "n": 16
+     },
+     {
+      "desde": 420,
+      "hasta": 450,
+      "n": 11
+     },
+     {
+      "desde": 450,
+      "hasta": 480,
+      "n": 3
+     },
+     {
+      "desde": 480,
+      "hasta": 510,
+      "n": 3
+     },
+     {
+      "desde": 510,
+      "hasta": 540,
+      "n": 0
+     },
+     {
+      "desde": 540,
+      "hasta": 570,
+      "n": 2
+     }
+    ],
+    "top_puntajes": [
+     542.4,
+     540.0,
+     504.0,
+     492.6,
+     486.0,
+     475.6,
+     470.3,
+     456.1,
+     447.6,
+     446.4
+    ],
+    "n_maximo": 1,
+    "top10": [
+     {
+      "puntaje": 542.4,
+      "nombre": "SUÁREZ CÓRDOVA RAÚL ENRIQUE"
+     },
+     {
+      "puntaje": 540.0,
+      "nombre": "CORASMA NOLASCO ANGHELLO ALFREDO"
+     },
+     {
+      "puntaje": 504.0,
+      "nombre": "VELÁSQUEZ LLACZA NICOLÁS ALEXÁNDER"
+     },
+     {
+      "puntaje": 492.6,
+      "nombre": "ROMERO JAVIER LEONARDO ALVIN"
+     },
+     {
+      "puntaje": 486.0,
+      "nombre": "LLANOS TRELLES HENRY GIORDANNO"
+     },
+     {
+      "puntaje": 475.6,
+      "nombre": "ACUÑA CÁRDENAS ÁLVARO RAÚL"
+     },
+     {
+      "puntaje": 470.3,
+      "nombre": "SALAS ESPIRITU DIEGO MARK"
+     },
+     {
+      "puntaje": 456.1,
+      "nombre": "RODRIGUEZ PARIONA SANTIAGO VALENTINO"
+     },
+     {
+      "puntaje": 447.6,
+      "nombre": "ATAO PANCORBO RÓMULO SEBASTIAN"
+     },
+     {
+      "puntaje": 446.4,
+      "nombre": "TINOCO GUTIERREZ SEBASTIAN"
+     }
+    ]
+   },
+   "ien-2027-1-lima-callao-arquitectura": {
+    "nombre_oficial": "RESULTADOS DEL IEN 2027-1 – LIMA METROPOLITANA Y CALLAO ARQUITECTURA",
+    "archivo_fuente": "ien-2027-1-lima-callao-arquitectura.json",
+    "total": 209,
+    "presentes": 209,
+    "ausentes": 0,
+    "pct_ausentismo": 0.0,
+    "puntajes": {
+     "n": 209,
+     "min": 25.0,
+     "max": 434.3,
+     "media": 174.811,
+     "mediana": 156.0,
+     "desv": 76.23,
+     "p10": 93.8,
+     "p25": 124.1,
+     "p75": 223.55,
+     "p90": 284.7
+    },
+    "histograma": [
+     {
+      "desde": 0,
+      "hasta": 30,
+      "n": 2
+     },
+     {
+      "desde": 30,
+      "hasta": 60,
+      "n": 5
+     },
+     {
+      "desde": 60,
+      "hasta": 90,
+      "n": 11
+     },
+     {
+      "desde": 90,
+      "hasta": 120,
+      "n": 29
+     },
+     {
+      "desde": 120,
+      "hasta": 150,
+      "n": 51
+     },
+     {
+      "desde": 150,
+      "hasta": 180,
+      "n": 32
+     },
+     {
+      "desde": 180,
+      "hasta": 210,
+      "n": 18
+     },
+     {
+      "desde": 210,
+      "hasta": 240,
+      "n": 20
+     },
+     {
+      "desde": 240,
+      "hasta": 270,
+      "n": 17
+     },
+     {
+      "desde": 270,
+      "hasta": 300,
+      "n": 8
+     },
+     {
+      "desde": 300,
+      "hasta": 330,
+      "n": 10
+     },
+     {
+      "desde": 330,
+      "hasta": 360,
+      "n": 2
+     },
+     {
+      "desde": 360,
+      "hasta": 390,
+      "n": 1
+     },
+     {
+      "desde": 390,
+      "hasta": 420,
+      "n": 1
+     },
+     {
+      "desde": 420,
+      "hasta": 450,
+      "n": 2
+     }
+    ],
+    "top_puntajes": [
+     434.3,
+     427.4,
+     404.6,
+     389.3,
+     345.3,
+     332.5,
+     322.0,
+     321.9,
+     320.2,
+     318.3
+    ],
+    "n_maximo": 1,
+    "top10": [
+     {
+      "puntaje": 434.3,
+      "nombre": "ORTEGA SABOYA BRAYAN FABRIZIO"
+     },
+     {
+      "puntaje": 427.4,
+      "nombre": "SOTO HUANCA TATIANA KATHERINE"
+     },
+     {
+      "puntaje": 404.6,
+      "nombre": "SOTO HUAMAN ANDREA ISABELA"
+     },
+     {
+      "puntaje": 389.3,
+      "nombre": "SANDOVAL SILUPU JHOAN AMIR"
+     },
+     {
+      "puntaje": 345.3,
+      "nombre": "GASCO FERNANDEZ KYLIE LUANA"
+     },
+     {
+      "puntaje": 332.5,
+      "nombre": "CONTRERAS CANCHAPOMA DIANA MARISOL"
+     },
+     {
+      "puntaje": 322.0,
+      "nombre": "SANCHEZ PAREDES ALESSANDRA VALENTINA"
+     },
+     {
+      "puntaje": 321.9,
+      "nombre": "RODRIGUEZ ADRIAN ABBY SAYURY"
+     },
+     {
+      "puntaje": 320.2,
+      "nombre": "QUISPE GALINDO BENJAMIN OSCAR"
+     },
+     {
+      "puntaje": 318.3,
+      "nombre": "SIESQUEN ABREGO KENDRA MELANY"
+     }
+    ],
+    "por_especialidad": {
+     "ARQUITECTURA": {
+      "ingresantes": 2,
+      "min": 427.4,
+      "max": 434.3,
+      "media": 430.85,
+      "mediana": 430.85,
+      "desv": 4.879,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "URBANISMO": {
+      "ingresantes": 1,
+      "min": 217.6,
+      "max": 217.6,
+      "media": 217.6,
+      "mediana": 217.6,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     }
+    }
+   },
+   "ien-2027-1-lima-callao": {
+    "nombre_oficial": "RESULTADOS DEL IEN 2027-1 – LIMA METROPOLITANA Y CALLAO",
+    "archivo_fuente": "ien-2027-1-lima-callao.json",
+    "total": 3023,
+    "presentes": 3015,
+    "ausentes": 8,
+    "pct_ausentismo": 0.26,
+    "puntajes": {
+     "n": 3015,
+     "min": 1.2,
+     "max": 558.0,
+     "media": 207.213,
+     "mediana": 191.1,
+     "desv": 96.033,
+     "p10": 98.02,
+     "p25": 138.6,
+     "p75": 261.5,
+     "p90": 338.6
+    },
+    "histograma": [
+     {
+      "desde": 0,
+      "hasta": 30,
+      "n": 8
+     },
+     {
+      "desde": 30,
+      "hasta": 60,
+      "n": 49
+     },
+     {
+      "desde": 60,
+      "hasta": 90,
+      "n": 165
+     },
+     {
+      "desde": 90,
+      "hasta": 120,
+      "n": 277
+     },
+     {
+      "desde": 120,
+      "hasta": 150,
+      "n": 454
+     },
+     {
+      "desde": 150,
+      "hasta": 180,
+      "n": 407
+     },
+     {
+      "desde": 180,
+      "hasta": 210,
+      "n": 396
+     },
+     {
+      "desde": 210,
+      "hasta": 240,
+      "n": 310
+     },
+     {
+      "desde": 240,
+      "hasta": 270,
+      "n": 264
+     },
+     {
+      "desde": 270,
+      "hasta": 300,
+      "n": 192
+     },
+     {
+      "desde": 300,
+      "hasta": 330,
+      "n": 158
+     },
+     {
+      "desde": 330,
+      "hasta": 360,
+      "n": 93
+     },
+     {
+      "desde": 360,
+      "hasta": 390,
+      "n": 75
+     },
+     {
+      "desde": 390,
+      "hasta": 420,
+      "n": 63
+     },
+     {
+      "desde": 420,
+      "hasta": 450,
+      "n": 43
+     },
+     {
+      "desde": 450,
+      "hasta": 480,
+      "n": 18
+     },
+     {
+      "desde": 480,
+      "hasta": 510,
+      "n": 18
+     },
+     {
+      "desde": 510,
+      "hasta": 540,
+      "n": 19
+     },
+     {
+      "desde": 540,
+      "hasta": 570,
+      "n": 6
+     }
+    ],
+    "top_puntajes": [
+     558.0,
+     554.4,
+     553.2,
+     551.4,
+     550.2,
+     540.0,
+     537.4,
+     535.9,
+     535.8,
+     532.8
+    ],
+    "n_maximo": 1,
+    "top10": [
+     {
+      "puntaje": 558.0,
+      "nombre": "ARRASCUE LOYOLA MAURICIO DAVID"
+     },
+     {
+      "puntaje": 554.4,
+      "nombre": "RICRA SANDOVAL XIOMARA INES"
+     },
+     {
+      "puntaje": 553.2,
+      "nombre": "ORTEGA LAVADO ANDRIU RAFAEL"
+     },
+     {
+      "puntaje": 551.4,
+      "nombre": "URQUIZA ANTEZANA JOSE FERNANDO"
+     },
+     {
+      "puntaje": 550.2,
+      "nombre": "QUISPE CADILLO KEVIN JHOSEP"
+     },
+     {
+      "puntaje": 540.0,
+      "nombre": "ALCOCER SANTILLAN DARIO FACUNDO"
+     },
+     {
+      "puntaje": 537.4,
+      "nombre": "CAMARGO FLOREZ EMILY AILIN"
+     },
+     {
+      "puntaje": 535.9,
+      "nombre": "ALEJOS SOTOMAYOR ALVARO ENRIQUE"
+     },
+     {
+      "puntaje": 535.8,
+      "nombre": "CHUQUITUCTO JAIME CÉSAR ALEJANDRO"
+     },
+     {
+      "puntaje": 532.8,
+      "nombre": "VASQUEZ OROYA ALEXANDER SEBASTIAN"
+     }
+    ],
+    "por_especialidad": {
+     "CIENCIA DE LA COMPUTACIÓN": {
+      "ingresantes": 1,
+      "min": 554.4,
+      "max": 554.4,
+      "media": 554.4,
+      "mediana": 554.4,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "FÍSICA": {
+      "ingresantes": 1,
+      "min": 376.4,
+      "max": 376.4,
+      "media": 376.4,
+      "mediana": 376.4,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA AEROESPACIAL": {
+      "ingresantes": 2,
+      "min": 439.1,
+      "max": 532.8,
+      "media": 485.95,
+      "mediana": 485.95,
+      "desv": 66.256,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA AMBIENTAL": {
+      "ingresantes": 2,
+      "min": 351.8,
+      "max": 363.9,
+      "media": 357.85,
+      "mediana": 357.85,
+      "desv": 8.556,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA BIOMÉDICA": {
+      "ingresantes": 3,
+      "min": 384.3,
+      "max": 455.8,
+      "media": 415.833,
+      "mediana": 407.4,
+      "desv": 36.488,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA CIVIL": {
+      "ingresantes": 6,
+      "min": 501.4,
+      "max": 553.2,
+      "media": 524.533,
+      "mediana": 518.3,
+      "desv": 22.613,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE CIBERSEGURIDAD": {
+      "ingresantes": 3,
+      "min": 399.8,
+      "max": 528.6,
+      "media": 443.967,
+      "mediana": 403.5,
+      "desv": 73.318,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE HIGIENE Y SEGURIDAD INDUSTRIAL": {
+      "ingresantes": 2,
+      "min": 291.9,
+      "max": 334.6,
+      "media": 313.25,
+      "mediana": 313.25,
+      "desv": 30.193,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE INTELIGENCIA ARTIFICIAL": {
+      "ingresantes": 3,
+      "min": 409.7,
+      "max": 463.2,
+      "media": 435.3,
+      "mediana": 433.0,
+      "desv": 26.824,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE MINAS": {
+      "ingresantes": 1,
+      "min": 523.2,
+      "max": 523.2,
+      "media": 523.2,
+      "mediana": 523.2,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE PETRÓLEO Y GAS NATURAL": {
+      "ingresantes": 1,
+      "min": 430.8,
+      "max": 430.8,
+      "media": 430.8,
+      "mediana": 430.8,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE SISTEMAS": {
+      "ingresantes": 5,
+      "min": 471.5,
+      "max": 514.2,
+      "media": 489.64,
+      "mediana": 489.7,
+      "desv": 17.192,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE SOFTWARE": {
+      "ingresantes": 3,
+      "min": 467.4,
+      "max": 535.8,
+      "media": 495.6,
+      "mediana": 483.6,
+      "desv": 35.744,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE TELECOMUNICACIONES": {
+      "ingresantes": 3,
+      "min": 334.5,
+      "max": 512.8,
+      "media": 396.667,
+      "mediana": 342.7,
+      "desv": 100.658,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA ECONÓMICA": {
+      "ingresantes": 2,
+      "min": 418.2,
+      "max": 436.0,
+      "media": 427.1,
+      "mediana": 427.1,
+      "desv": 12.587,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA ELECTRÓNICA": {
+      "ingresantes": 3,
+      "min": 480.6,
+      "max": 535.9,
+      "media": 501.433,
+      "mediana": 487.8,
+      "desv": 30.065,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA ELÉCTRICA": {
+      "ingresantes": 3,
+      "min": 397.8,
+      "max": 461.1,
+      "media": 436.633,
+      "mediana": 451.0,
+      "desv": 34.008,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA ESTADÍSTICA": {
+      "ingresantes": 2,
+      "min": 367.1,
+      "max": 444.2,
+      "media": 405.65,
+      "mediana": 405.65,
+      "desv": 54.518,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA FÍSICA": {
+      "ingresantes": 1,
+      "min": 442.0,
+      "max": 442.0,
+      "media": 442.0,
+      "mediana": 442.0,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA GEOLÓGICA": {
+      "ingresantes": 1,
+      "min": 352.6,
+      "max": 352.6,
+      "media": 352.6,
+      "mediana": 352.6,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA INDUSTRIAL": {
+      "ingresantes": 5,
+      "min": 409.5,
+      "max": 481.2,
+      "media": 445.64,
+      "mediana": 447.9,
+      "desv": 25.945,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA MECATRÓNICA": {
+      "ingresantes": 2,
+      "min": 529.9,
+      "max": 558.0,
+      "media": 543.95,
+      "mediana": 543.95,
+      "desv": 19.87,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA MECÁNICA": {
+      "ingresantes": 3,
+      "min": 514.2,
+      "max": 550.2,
+      "media": 527.767,
+      "mediana": 518.9,
+      "desv": 19.569,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA MECÁNICA-ELÉCTRICA": {
+      "ingresantes": 2,
+      "min": 409.1,
+      "max": 437.8,
+      "media": 423.45,
+      "mediana": 423.45,
+      "desv": 20.294,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA METALÚRGICA": {
+      "ingresantes": 1,
+      "min": 537.4,
+      "max": 537.4,
+      "media": 537.4,
+      "mediana": 537.4,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA NAVAL": {
+      "ingresantes": 1,
+      "min": 306.4,
+      "max": 306.4,
+      "media": 306.4,
+      "mediana": 306.4,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA PETROQUÍMICA": {
+      "ingresantes": 1,
+      "min": 401.2,
+      "max": 401.2,
+      "media": 401.2,
+      "mediana": 401.2,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA QUÍMICA": {
+      "ingresantes": 3,
+      "min": 483.0,
+      "max": 510.5,
+      "media": 492.967,
+      "mediana": 485.4,
+      "desv": 15.232,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA SANITARIA": {
+      "ingresantes": 2,
+      "min": 293.8,
+      "max": 316.2,
+      "media": 305.0,
+      "mediana": 305.0,
+      "desv": 15.839,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA TEXTIL": {
+      "ingresantes": 1,
+      "min": 371.4,
+      "max": 371.4,
+      "media": 371.4,
+      "mediana": 371.4,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "MATEMÁTICA": {
+      "ingresantes": 1,
+      "min": 459.2,
+      "max": 459.2,
+      "media": 459.2,
+      "mediana": 459.2,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "QUÍMICA": {
+      "ingresantes": 1,
+      "min": 297.4,
+      "max": 297.4,
+      "media": 297.4,
+      "mediana": 297.4,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     }
+    }
+   },
+   "ien-2027-1-provincias-regiones-arquitectura": {
+    "nombre_oficial": "RESULTADOS DEL IEN 2027-1 – LIMA PROVINCIAS Y OTRAS REGIONES ARQUITECTURA",
+    "archivo_fuente": "ien-2027-1-provincias-regiones-arquitectura.json",
+    "total": 84,
+    "presentes": 82,
+    "ausentes": 2,
+    "pct_ausentismo": 2.38,
+    "puntajes": {
+     "n": 82,
+     "min": 1.0,
+     "max": 391.0,
+     "media": 175.923,
+     "mediana": 166.2,
+     "desv": 79.792,
+     "p10": 85.39,
+     "p25": 125.85,
+     "p75": 224.525,
+     "p90": 287.73
+    },
+    "histograma": [
+     {
+      "desde": 0,
+      "hasta": 30,
+      "n": 2
+     },
+     {
+      "desde": 30,
+      "hasta": 60,
+      "n": 2
+     },
+     {
+      "desde": 60,
+      "hasta": 90,
+      "n": 5
+     },
+     {
+      "desde": 90,
+      "hasta": 120,
+      "n": 10
+     },
+     {
+      "desde": 120,
+      "hasta": 150,
+      "n": 13
+     },
+     {
+      "desde": 150,
+      "hasta": 180,
+      "n": 15
+     },
+     {
+      "desde": 180,
+      "hasta": 210,
+      "n": 13
+     },
+     {
+      "desde": 210,
+      "hasta": 240,
+      "n": 3
+     },
+     {
+      "desde": 240,
+      "hasta": 270,
+      "n": 10
+     },
+     {
+      "desde": 270,
+      "hasta": 300,
+      "n": 3
+     },
+     {
+      "desde": 300,
+      "hasta": 330,
+      "n": 2
+     },
+     {
+      "desde": 330,
+      "hasta": 360,
+      "n": 2
+     },
+     {
+      "desde": 360,
+      "hasta": 390,
+      "n": 1
+     },
+     {
+      "desde": 390,
+      "hasta": 420,
+      "n": 1
+     }
+    ],
+    "top_puntajes": [
+     391.0,
+     363.6,
+     356.7,
+     355.1,
+     325.5,
+     310.8,
+     294.9,
+     290.4,
+     281.5,
+     269.7
+    ],
+    "n_maximo": 1,
+    "top10": [
+     {
+      "puntaje": 391.0,
+      "nombre": "CRUZ ENCINAS YOVANA MILUSKA"
+     },
+     {
+      "puntaje": 363.6,
+      "nombre": "CHOCCA MENDOZA ANYELO GABRIEL"
+     },
+     {
+      "puntaje": 356.7,
+      "nombre": "AMANCA HUALLPA ANA LUCIA"
+     },
+     {
+      "puntaje": 355.1,
+      "nombre": "TORRES URBINA DAYRON BRANDON"
+     },
+     {
+      "puntaje": 325.5,
+      "nombre": "FERNÁNDEZ LEYVA ANGELA MILAGROS"
+     },
+     {
+      "puntaje": 310.8,
+      "nombre": "PAREDES ALBERTO DAYLI NAYARA"
+     },
+     {
+      "puntaje": 294.9,
+      "nombre": "OBREGON CALVO LORIANNE ARICIA"
+     },
+     {
+      "puntaje": 290.4,
+      "nombre": "PINO CHAGUA JOEL BENJAMIN"
+     },
+     {
+      "puntaje": 281.5,
+      "nombre": "BRAVO HUERE JIMENA SAYURI"
+     },
+     {
+      "puntaje": 269.7,
+      "nombre": "MALDONADO TIPULA LEONARDO GABRIEL"
+     }
+    ],
+    "por_especialidad": {
+     "ARQUITECTURA": {
+      "ingresantes": 3,
+      "min": 356.7,
+      "max": 391.0,
+      "media": 370.433,
+      "mediana": 363.6,
+      "desv": 18.142,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "URBANISMO": {
+      "ingresantes": 3,
+      "min": 290.4,
+      "max": 355.1,
+      "media": 318.767,
+      "mediana": 310.8,
+      "desv": 33.078,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     }
+    }
+   },
+   "ien-2027-1-provincias-regiones": {
+    "nombre_oficial": "RESULTADOS DEL IEN 2027-1 – LIMA PROVINCIAS Y OTRAS REGIONES",
+    "archivo_fuente": "ien-2027-1-provincias-regiones.json",
+    "total": 1722,
+    "presentes": 1695,
+    "ausentes": 27,
+    "pct_ausentismo": 1.57,
+    "puntajes": {
+     "n": 1695,
+     "min": 1.8,
+     "max": 573.6,
+     "media": 210.035,
+     "mediana": 191.4,
+     "desv": 101.914,
+     "p10": 94.62,
+     "p25": 134.8,
+     "p75": 269.1,
+     "p90": 360.08
+    },
+    "histograma": [
+     {
+      "desde": 0,
+      "hasta": 30,
+      "n": 9
+     },
+     {
+      "desde": 30,
+      "hasta": 60,
+      "n": 36
+     },
+     {
+      "desde": 60,
+      "hasta": 90,
+      "n": 103
+     },
+     {
+      "desde": 90,
+      "hasta": 120,
+      "n": 171
+     },
+     {
+      "desde": 120,
+      "hasta": 150,
+      "n": 218
+     },
+     {
+      "desde": 150,
+      "hasta": 180,
+      "n": 229
+     },
+     {
+      "desde": 180,
+      "hasta": 210,
+      "n": 212
+     },
+     {
+      "desde": 210,
+      "hasta": 240,
+      "n": 169
+     },
+     {
+      "desde": 240,
+      "hasta": 270,
+      "n": 127
+     },
+     {
+      "desde": 270,
+      "hasta": 300,
+      "n": 96
+     },
+     {
+      "desde": 300,
+      "hasta": 330,
+      "n": 100
+     },
+     {
+      "desde": 330,
+      "hasta": 360,
+      "n": 54
+     },
+     {
+      "desde": 360,
+      "hasta": 390,
+      "n": 54
+     },
+     {
+      "desde": 390,
+      "hasta": 420,
+      "n": 44
+     },
+     {
+      "desde": 420,
+      "hasta": 450,
+      "n": 28
+     },
+     {
+      "desde": 450,
+      "hasta": 480,
+      "n": 23
+     },
+     {
+      "desde": 480,
+      "hasta": 510,
+      "n": 14
+     },
+     {
+      "desde": 510,
+      "hasta": 540,
+      "n": 6
+     },
+     {
+      "desde": 540,
+      "hasta": 570,
+      "n": 1
+     },
+     {
+      "desde": 570,
+      "hasta": 600,
+      "n": 1
+     }
+    ],
+    "top_puntajes": [
+     573.6,
+     545.8,
+     539.4,
+     535.8,
+     523.2,
+     520.1,
+     514.8,
+     511.4,
+     505.8,
+     498.1
+    ],
+    "n_maximo": 1,
+    "top10": [
+     {
+      "puntaje": 573.6,
+      "nombre": "CIRINEO DE LA CRUZ JEFRY JEANPIERE"
+     },
+     {
+      "puntaje": 545.8,
+      "nombre": "QUISPE RAMOS AARON RENZO"
+     },
+     {
+      "puntaje": 539.4,
+      "nombre": "CONTRERAS HUAMANI ALESSANDRO OSCAR"
+     },
+     {
+      "puntaje": 535.8,
+      "nombre": "TAPIA PARIONA ANDRE JOSE"
+     },
+     {
+      "puntaje": 523.2,
+      "nombre": "TICONA MERMA RUBEN JAVIER"
+     },
+     {
+      "puntaje": 520.1,
+      "nombre": "CASTRO LLAUCA ROMINA SUHAM"
+     },
+     {
+      "puntaje": 514.8,
+      "nombre": "SUICO HANCCO JHON ANTONIO"
+     },
+     {
+      "puntaje": 511.4,
+      "nombre": "ALMERCO CERRÓN FABRITZIO REYNER"
+     },
+     {
+      "puntaje": 505.8,
+      "nombre": "PALOMINO HUAPAYA GUSTAVO ALEJANDRO"
+     },
+     {
+      "puntaje": 498.1,
+      "nombre": "ENCINAS AMANQUI ROGER ABDIEL LEE"
+     }
+    ],
+    "por_especialidad": {
+     "CIENCIA DE LA COMPUTACIÓN": {
+      "ingresantes": 1,
+      "min": 307.5,
+      "max": 307.5,
+      "media": 307.5,
+      "mediana": 307.5,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "FÍSICA": {
+      "ingresantes": 1,
+      "min": 456.9,
+      "max": 456.9,
+      "media": 456.9,
+      "mediana": 456.9,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA AEROESPACIAL": {
+      "ingresantes": 3,
+      "min": 484.7,
+      "max": 492.5,
+      "media": 488.067,
+      "mediana": 487.0,
+      "desv": 4.008,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA AMBIENTAL": {
+      "ingresantes": 2,
+      "min": 326.8,
+      "max": 520.1,
+      "media": 423.45,
+      "mediana": 423.45,
+      "desv": 136.684,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA BIOMÉDICA": {
+      "ingresantes": 4,
+      "min": 408.9,
+      "max": 474.8,
+      "media": 441.225,
+      "mediana": 440.6,
+      "desv": 27.04,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA CIVIL": {
+      "ingresantes": 8,
+      "min": 444.6,
+      "max": 545.8,
+      "media": 493.65,
+      "mediana": 482.0,
+      "desv": 37.965,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE CIBERSEGURIDAD": {
+      "ingresantes": 4,
+      "min": 443.5,
+      "max": 480.2,
+      "media": 460.425,
+      "mediana": 459.0,
+      "desv": 16.526,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE HIGIENE Y SEGURIDAD INDUSTRIAL": {
+      "ingresantes": 2,
+      "min": 317.1,
+      "max": 326.1,
+      "media": 321.6,
+      "mediana": 321.6,
+      "desv": 6.364,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE INTELIGENCIA ARTIFICIAL": {
+      "ingresantes": 2,
+      "min": 359.9,
+      "max": 447.2,
+      "media": 403.55,
+      "mediana": 403.55,
+      "desv": 61.73,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE MINAS": {
+      "ingresantes": 2,
+      "min": 408.2,
+      "max": 481.7,
+      "media": 444.95,
+      "mediana": 444.95,
+      "desv": 51.972,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE PETRÓLEO Y GAS NATURAL": {
+      "ingresantes": 2,
+      "min": 298.1,
+      "max": 368.3,
+      "media": 333.2,
+      "mediana": 333.2,
+      "desv": 49.639,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE SISTEMAS": {
+      "ingresantes": 2,
+      "min": 451.8,
+      "max": 456.7,
+      "media": 454.25,
+      "mediana": 454.25,
+      "desv": 3.465,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE SOFTWARE": {
+      "ingresantes": 1,
+      "min": 496.2,
+      "max": 496.2,
+      "media": 496.2,
+      "mediana": 496.2,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE TELECOMUNICACIONES": {
+      "ingresantes": 4,
+      "min": 309.1,
+      "max": 505.8,
+      "media": 436.9,
+      "mediana": 466.35,
+      "desv": 89.629,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA ECONÓMICA": {
+      "ingresantes": 1,
+      "min": 442.2,
+      "max": 442.2,
+      "media": 442.2,
+      "mediana": 442.2,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA ELECTRÓNICA": {
+      "ingresantes": 4,
+      "min": 483.0,
+      "max": 535.8,
+      "media": 507.075,
+      "mediana": 504.75,
+      "desv": 22.39,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA ELÉCTRICA": {
+      "ingresantes": 4,
+      "min": 364.8,
+      "max": 479.4,
+      "media": 401.6,
+      "mediana": 381.1,
+      "desv": 53.077,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA ESTADÍSTICA": {
+      "ingresantes": 3,
+      "min": 397.8,
+      "max": 441.6,
+      "media": 422.333,
+      "mediana": 427.6,
+      "desv": 22.37,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA FÍSICA": {
+      "ingresantes": 1,
+      "min": 323.8,
+      "max": 323.8,
+      "media": 323.8,
+      "mediana": 323.8,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA GEOLÓGICA": {
+      "ingresantes": 2,
+      "min": 409.2,
+      "max": 427.0,
+      "media": 418.1,
+      "mediana": 418.1,
+      "desv": 12.587,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA INDUSTRIAL": {
+      "ingresantes": 2,
+      "min": 419.2,
+      "max": 475.4,
+      "media": 447.3,
+      "mediana": 447.3,
+      "desv": 39.739,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA MECATRÓNICA": {
+      "ingresantes": 3,
+      "min": 460.3,
+      "max": 514.8,
+      "media": 482.4,
+      "mediana": 472.1,
+      "desv": 28.673,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA MECÁNICA": {
+      "ingresantes": 4,
+      "min": 431.6,
+      "max": 573.6,
+      "media": 484.25,
+      "mediana": 465.9,
+      "desv": 65.792,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA MECÁNICA-ELÉCTRICA": {
+      "ingresantes": 3,
+      "min": 415.2,
+      "max": 475.2,
+      "media": 454.0,
+      "mediana": 471.6,
+      "desv": 33.65,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA METALÚRGICA": {
+      "ingresantes": 2,
+      "min": 320.8,
+      "max": 384.6,
+      "media": 352.7,
+      "mediana": 352.7,
+      "desv": 45.113,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA NAVAL": {
+      "ingresantes": 2,
+      "min": 360.0,
+      "max": 427.0,
+      "media": 393.5,
+      "mediana": 393.5,
+      "desv": 47.376,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA PETROQUÍMICA": {
+      "ingresantes": 1,
+      "min": 300.1,
+      "max": 300.1,
+      "media": 300.1,
+      "mediana": 300.1,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA QUÍMICA": {
+      "ingresantes": 4,
+      "min": 351.9,
+      "max": 421.3,
+      "media": 387.25,
+      "mediana": 387.9,
+      "desv": 31.381,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA SANITARIA": {
+      "ingresantes": 2,
+      "min": 319.2,
+      "max": 459.5,
+      "media": 389.35,
+      "mediana": 389.35,
+      "desv": 99.207,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA TEXTIL": {
+      "ingresantes": 2,
+      "min": 287.7,
+      "max": 308.4,
+      "media": 298.05,
+      "mediana": 298.05,
+      "desv": 14.637,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "MATEMÁTICA": {
+      "ingresantes": 1,
+      "min": 489.6,
+      "max": 489.6,
+      "media": 489.6,
+      "mediana": 489.6,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "QUÍMICA": {
+      "ingresantes": 1,
+      "min": 398.1,
+      "max": 398.1,
+      "media": 398.1,
+      "mediana": 398.1,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     }
+    }
+   },
+   "ien-2027-1-talento-beca18-arquitectura": {
+    "nombre_oficial": "RESULTADOS DEL IEN 2027-1 – TALENTO BECA 18 ARQUITECTURA",
+    "archivo_fuente": "ien-2027-1-talento-beca18-arquitectura.json",
+    "total": 21,
+    "presentes": 21,
+    "ausentes": 0,
+    "pct_ausentismo": 0.0,
+    "puntajes": {
+     "n": 21,
+     "min": 100.0,
+     "max": 391.2,
+     "media": 213.61,
+     "mediana": 215.4,
+     "desv": 71.3,
+     "p10": 105.18,
+     "p25": 158.95,
+     "p75": 261.3,
+     "p90": 305.3
+    },
+    "histograma": [
+     {
+      "desde": 0,
+      "hasta": 30,
+      "n": 0
+     },
+     {
+      "desde": 30,
+      "hasta": 60,
+      "n": 0
+     },
+     {
+      "desde": 60,
+      "hasta": 90,
+      "n": 0
+     },
+     {
+      "desde": 90,
+      "hasta": 120,
+      "n": 3
+     },
+     {
+      "desde": 120,
+      "hasta": 150,
+      "n": 0
+     },
+     {
+      "desde": 150,
+      "hasta": 180,
+      "n": 4
+     },
+     {
+      "desde": 180,
+      "hasta": 210,
+      "n": 2
+     },
+     {
+      "desde": 210,
+      "hasta": 240,
+      "n": 5
+     },
+     {
+      "desde": 240,
+      "hasta": 270,
+      "n": 5
+     },
+     {
+      "desde": 270,
+      "hasta": 300,
+      "n": 0
+     },
+     {
+      "desde": 300,
+      "hasta": 330,
+      "n": 1
+     },
+     {
+      "desde": 330,
+      "hasta": 360,
+      "n": 0
+     },
+     {
+      "desde": 360,
+      "hasta": 390,
+      "n": 0
+     },
+     {
+      "desde": 390,
+      "hasta": 420,
+      "n": 1
+     }
+    ],
+    "top_puntajes": [
+     391.2,
+     314.2,
+     269.7,
+     265.7,
+     263.4,
+     259.2,
+     257.8,
+     231.8,
+     229.3,
+     218.3
+    ],
+    "n_maximo": 1,
+    "top10": [
+     {
+      "puntaje": 391.2,
+      "nombre": "CONDORI RICHARDZON STEPHANIE SHEYLIN ASHLI"
+     },
+     {
+      "puntaje": 314.2,
+      "nombre": "REGINALDO ARIAS ADRIANA IVONNE"
+     },
+     {
+      "puntaje": 269.7,
+      "nombre": "AVILA SALAS RAFAELA XOCHILT"
+     },
+     {
+      "puntaje": 265.7,
+      "nombre": "CABELLO CAJAHUAMAN ELIANA SOFIA"
+     },
+     {
+      "puntaje": 263.4,
+      "nombre": "QUISPE CALVAY ADRIAN JESUS"
+     },
+     {
+      "puntaje": 259.2,
+      "nombre": "SALCEDO ZUÑIGA AIDA JIMENA"
+     },
+     {
+      "puntaje": 257.8,
+      "nombre": "QUISPE CHOQUE MICAELA ROMINA"
+     },
+     {
+      "puntaje": 231.8,
+      "nombre": "QUISPE AYMARA VICTOR MANUEL"
+     },
+     {
+      "puntaje": 229.3,
+      "nombre": "CACHAY HUAPAYA ANTHONY LEE"
+     },
+     {
+      "puntaje": 218.3,
+      "nombre": "VILLAFUERTE CABRERA JENIFER VALERIA"
+     }
+    ],
+    "por_especialidad": {
+     "ARQUITECTURA": {
+      "ingresantes": 1,
+      "min": 391.2,
+      "max": 391.2,
+      "media": 391.2,
+      "mediana": 391.2,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     }
+    }
+   },
+   "ien-2027-1-talento-beca18": {
+    "nombre_oficial": "RESULTADOS DEL IEN 2027-1 – TALENTO BECA 18",
+    "archivo_fuente": "ien-2027-1-talento-beca18.json",
+    "total": 270,
+    "presentes": 265,
+    "ausentes": 5,
+    "pct_ausentismo": 1.85,
+    "puntajes": {
+     "n": 265,
+     "min": 64.4,
+     "max": 524.4,
+     "media": 227.559,
+     "mediana": 211.0,
+     "desv": 91.639,
+     "p10": 123.6,
+     "p25": 153.4,
+     "p75": 286.45,
+     "p90": 354.04
+    },
+    "histograma": [
+     {
+      "desde": 0,
+      "hasta": 30,
+      "n": 0
+     },
+     {
+      "desde": 30,
+      "hasta": 60,
+      "n": 0
+     },
+     {
+      "desde": 60,
+      "hasta": 90,
+      "n": 7
+     },
+     {
+      "desde": 90,
+      "hasta": 120,
+      "n": 14
+     },
+     {
+      "desde": 120,
+      "hasta": 150,
+      "n": 38
+     },
+     {
+      "desde": 150,
+      "hasta": 180,
+      "n": 42
+     },
+     {
+      "desde": 180,
+      "hasta": 210,
+      "n": 29
+     },
+     {
+      "desde": 210,
+      "hasta": 240,
+      "n": 29
+     },
+     {
+      "desde": 240,
+      "hasta": 270,
+      "n": 27
+     },
+     {
+      "desde": 270,
+      "hasta": 300,
+      "n": 19
+     },
+     {
+      "desde": 300,
+      "hasta": 330,
+      "n": 16
+     },
+     {
+      "desde": 330,
+      "hasta": 360,
+      "n": 22
+     },
+     {
+      "desde": 360,
+      "hasta": 390,
+      "n": 9
+     },
+     {
+      "desde": 390,
+      "hasta": 420,
+      "n": 6
+     },
+     {
+      "desde": 420,
+      "hasta": 450,
+      "n": 1
+     },
+     {
+      "desde": 450,
+      "hasta": 480,
+      "n": 3
+     },
+     {
+      "desde": 480,
+      "hasta": 510,
+      "n": 1
+     },
+     {
+      "desde": 510,
+      "hasta": 540,
+      "n": 2
+     }
+    ],
+    "top_puntajes": [
+     524.4,
+     515.4,
+     507.6,
+     469.8,
+     469.2,
+     451.0,
+     444.0,
+     415.4,
+     414.4,
+     404.3
+    ],
+    "n_maximo": 1,
+    "top10": [
+     {
+      "puntaje": 524.4,
+      "nombre": "HIDALGO DE LA CRUZ LUIS GEAN PIERS"
+     },
+     {
+      "puntaje": 515.4,
+      "nombre": "CCASANI ARAGON SAUL ANTONIO"
+     },
+     {
+      "puntaje": 507.6,
+      "nombre": "SANTISTEBAN COA BRAYDI YOSHIRO"
+     },
+     {
+      "puntaje": 469.8,
+      "nombre": "CAPARACHIN GUERRERO JELTISIN LEONELL FREDDY"
+     },
+     {
+      "puntaje": 469.2,
+      "nombre": "LARA NOLASCO ALVARO YAHIR DYLAN"
+     },
+     {
+      "puntaje": 451.0,
+      "nombre": "JARA CAPILLO MARGARITA ADRIANA"
+     },
+     {
+      "puntaje": 444.0,
+      "nombre": "SIHUIN MENESES ANGEL FARID"
+     },
+     {
+      "puntaje": 415.4,
+      "nombre": "SINCHE SANTOS LEONARDO STEFANO"
+     },
+     {
+      "puntaje": 414.4,
+      "nombre": "NECIOSUP DIAZ RODRIGO RAFAEL"
+     },
+     {
+      "puntaje": 404.3,
+      "nombre": "ALCANTARA MARIN ANGEL MAURICIO"
+     }
+    ],
+    "por_especialidad": {
+     "CIENCIA DE LA COMPUTACIÓN": {
+      "ingresantes": 1,
+      "min": 379.3,
+      "max": 379.3,
+      "media": 379.3,
+      "mediana": 379.3,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA AMBIENTAL": {
+      "ingresantes": 1,
+      "min": 357.5,
+      "max": 357.5,
+      "media": 357.5,
+      "mediana": 357.5,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA CIVIL": {
+      "ingresantes": 1,
+      "min": 444.0,
+      "max": 444.0,
+      "media": 444.0,
+      "mediana": 444.0,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE MINAS": {
+      "ingresantes": 1,
+      "min": 361.9,
+      "max": 361.9,
+      "media": 361.9,
+      "mediana": 361.9,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE PETRÓLEO Y GAS NATURAL": {
+      "ingresantes": 1,
+      "min": 330.0,
+      "max": 330.0,
+      "media": 330.0,
+      "mediana": 330.0,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA DE SISTEMAS": {
+      "ingresantes": 1,
+      "min": 515.4,
+      "max": 515.4,
+      "media": 515.4,
+      "mediana": 515.4,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA ELÉCTRICA": {
+      "ingresantes": 1,
+      "min": 524.4,
+      "max": 524.4,
+      "media": 524.4,
+      "mediana": 524.4,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA MECATRÓNICA": {
+      "ingresantes": 1,
+      "min": 469.8,
+      "max": 469.8,
+      "media": 469.8,
+      "mediana": 469.8,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     },
+     "INGENIERÍA QUÍMICA": {
+      "ingresantes": 1,
+      "min": 451.0,
+      "max": 451.0,
+      "media": 451.0,
+      "mediana": 451.0,
+      "desv": 0,
+      "p10": null,
+      "p25": null,
+      "p75": null,
+      "p90": null
+     }
+    }
+   },
    "primer-parcial-juliaca": {
     "nombre_oficial": "RESULTADOS DEL PRIMER PARCIAL CEPREUNI JULIACA – 2027-1",
     "archivo_fuente": "primer-parcial-juliaca.json",
@@ -15984,6 +18193,81 @@
    {
     "fecha": "2026-12-16_00Z",
     "publicaciones": {
+     "primer-parcial-juliaca": {
+      "total": 107,
+      "presentes": 87,
+      "ausentes": 20
+     },
+     "primer-parcial-lima": {
+      "total": 2265,
+      "presentes": 2131,
+      "ausentes": 134
+     },
+     "segundo-parcial-juliaca": {
+      "total": 90,
+      "presentes": 85,
+      "ausentes": 5
+     },
+     "segundo-parcial-lima": {
+      "total": 2026,
+      "presentes": 1882,
+      "ausentes": 144
+     },
+     "simulacro-ien-2027-1-15-18": {
+      "total": 88,
+      "presentes": 88,
+      "ausentes": 0
+     },
+     "simulacro-ien-2027-1-9-12": {
+      "total": 2693,
+      "presentes": 2693,
+      "ausentes": 0
+     }
+    }
+   },
+   {
+    "fecha": "2026-12-16_15Z",
+    "publicaciones": {
+     "ien-2027-1-interesado-arquitectura": {
+      "total": 32,
+      "presentes": 32,
+      "ausentes": 0
+     },
+     "ien-2027-1-interesado": {
+      "total": 662,
+      "presentes": 654,
+      "ausentes": 8
+     },
+     "ien-2027-1-lima-callao-arquitectura": {
+      "total": 209,
+      "presentes": 209,
+      "ausentes": 0
+     },
+     "ien-2027-1-lima-callao": {
+      "total": 3023,
+      "presentes": 3015,
+      "ausentes": 8
+     },
+     "ien-2027-1-provincias-regiones-arquitectura": {
+      "total": 84,
+      "presentes": 82,
+      "ausentes": 2
+     },
+     "ien-2027-1-provincias-regiones": {
+      "total": 1722,
+      "presentes": 1695,
+      "ausentes": 27
+     },
+     "ien-2027-1-talento-beca18-arquitectura": {
+      "total": 21,
+      "presentes": 21,
+      "ausentes": 0
+     },
+     "ien-2027-1-talento-beca18": {
+      "total": 270,
+      "presentes": 265,
+      "ausentes": 5
+     },
      "primer-parcial-juliaca": {
       "total": 107,
       "presentes": 87,
