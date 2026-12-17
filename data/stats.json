@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-12-17T11:31:26.283753+00:00",
+ "generado_utc": "2026-12-17T21:01:42.919747+00:00",
  "fuente": "https://puntajes.admision.uni.edu.pe/ (publicaciones oficiales UNI)",
  "nota": "Estadísticas agregadas + top 10 por prueba (nombre y puntaje, ya públicos en la fuente oficial UNI). Sin padrones completos.",
  "ciclo_actual": {
@@ -12565,7 +12565,7 @@
  },
  "proceso_en_curso": {
   "ciclo": "2027-1",
-  "ultima_fecha": "2026-12-17_11Z",
+  "ultima_fecha": "2026-12-17_21Z",
   "publicaciones": {
    "ien-2027-1-interesado-arquitectura": {
     "nombre_oficial": "RESULTADOS DEL IEN 2027-1 – INTERESADO ARQUITECTURA",
@@ -18377,6 +18377,81 @@
    },
    {
     "fecha": "2026-12-17_11Z",
+    "publicaciones": {
+     "ien-2027-1-interesado-arquitectura": {
+      "total": 32,
+      "presentes": 32,
+      "ausentes": 0
+     },
+     "ien-2027-1-interesado": {
+      "total": 662,
+      "presentes": 654,
+      "ausentes": 8
+     },
+     "ien-2027-1-lima-callao-arquitectura": {
+      "total": 209,
+      "presentes": 209,
+      "ausentes": 0
+     },
+     "ien-2027-1-lima-callao": {
+      "total": 3023,
+      "presentes": 3015,
+      "ausentes": 8
+     },
+     "ien-2027-1-provincias-regiones-arquitectura": {
+      "total": 84,
+      "presentes": 82,
+      "ausentes": 2
+     },
+     "ien-2027-1-provincias-regiones": {
+      "total": 1722,
+      "presentes": 1695,
+      "ausentes": 27
+     },
+     "ien-2027-1-talento-beca18-arquitectura": {
+      "total": 21,
+      "presentes": 21,
+      "ausentes": 0
+     },
+     "ien-2027-1-talento-beca18": {
+      "total": 270,
+      "presentes": 265,
+      "ausentes": 5
+     },
+     "primer-parcial-juliaca": {
+      "total": 107,
+      "presentes": 87,
+      "ausentes": 20
+     },
+     "primer-parcial-lima": {
+      "total": 2265,
+      "presentes": 2131,
+      "ausentes": 134
+     },
+     "segundo-parcial-juliaca": {
+      "total": 90,
+      "presentes": 85,
+      "ausentes": 5
+     },
+     "segundo-parcial-lima": {
+      "total": 2026,
+      "presentes": 1882,
+      "ausentes": 144
+     },
+     "simulacro-ien-2027-1-15-18": {
+      "total": 88,
+      "presentes": 88,
+      "ausentes": 0
+     },
+     "simulacro-ien-2027-1-9-12": {
+      "total": 2693,
+      "presentes": 2693,
+      "ausentes": 0
+     }
+    }
+   },
+   {
+    "fecha": "2026-12-17_21Z",
     "publicaciones": {
      "ien-2027-1-interesado-arquitectura": {
       "total": 32,
