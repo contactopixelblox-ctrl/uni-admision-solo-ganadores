@@ -1,38 +1,16 @@
-# Admisión UNI en cifras
+# Mi ruta UNI
 
-Dashboard público con estadísticas **agregadas y anónimas** de los procesos de admisión de la
-Universidad Nacional de Ingeniería (UNI, Perú): postulantes, ausentismo y puntajes por prueba,
-especialidad y modalidad.
+Compara los puntajes mínimos de ingreso a la UNI (Perú) por carrera en 10 exámenes, revisa opciones de segunda especialidad y descarga los datos o un informe.
 
-**Dashboard:** https://unimauro.github.io/uni-admision-stats/
+## Créditos
+Basado en [uni-admision-stats](https://github.com/unimauro/uni-admision-stats) de [unimauro](https://github.com/unimauro), autor del tablero original y de la recopilación de datos. Usado y modificado con su permiso verbal. Versión de Gerson Mamani.
 
-## Qué contiene
+## Datos
+`data/stats.json` es una copia del repositorio original y **no se actualiza sola**. Incluye estadísticas agregadas y los nombres del top 10 publicados por la fuente oficial, así que sí contiene algunos datos personales.
 
-- `index.html` — dashboard estático (sin dependencias externas).
-- `data/stats.json` — estadísticas agregadas generadas automáticamente.
+De 2022-1 a 2026-1 los mínimos incluyen todas las modalidades; 2026-2, solo el ordinario. Arquitectura usa otra escala.
 
-## Qué NO contiene
+## Uso
+`python3 -m http.server` y abre http://localhost:8000. En Android, publícalo (por ejemplo con GitHub Pages) y usa "Añadir a pantalla de inicio" en Chrome.
 
-Este repositorio **no contiene datos personales**: ni nombres, ni códigos de postulante,
-ni ningún registro individual. Solo conteos, porcentajes, histogramas y resúmenes
-estadísticos (mínimo, máximo, media, mediana, percentiles).
-
-## Fuente y actualización
-
-- Fuente: [publicaciones oficiales de la Dirección de Admisión UNI](https://puntajes.admision.uni.edu.pe/).
-- Los datos se verifican automáticamente cada 12 horas durante el proceso de admisión;
-  `data/stats.json` se actualiza desde un pipeline privado que descarga, archiva y agrega
-  las publicaciones oficiales.
-
-## Ecosistema
-
-Este dashboard forma parte de un conjunto de proyectos ciudadanos de datos abiertos sobre la UNI,
-del mismo autor y enlazados entre sí:
-
-- [Observatorio UNI](https://unimauro.github.io/observatorio-uni/) — presupuesto y ejecución, proveedores,
-  planilla, investigación y una sección de admisión que reutiliza estas estadísticas.
-- [Observatorio Electoral UNI](https://unimauro.github.io/observatorio-electoral-uni/#/) — elección de
-  rector y vicerrectores 2026: candidatos, fuentes, resultados y segunda vuelta.
-- Admisión UNI en cifras (este repositorio).
-
-Proyecto independiente, sin afiliación oficial con la UNI.
+Proyecto independiente, sin afiliación con la UNI. El original no incluye archivo de licencia.
