@@ -396,8 +396,10 @@ footer.page-foot p.ecosistema a{display:inline-block; margin:2px 0; font-weight:
             </label>
           </div>
           <div id="m-income-summary" class="m-income-summary" aria-live="polite"></div>
-          <div class="tabla-scroll"><table class="tabla-top m-income-table"><thead><tr><th>Pos.</th><th>Carrera</th><th class="num">Índice</th><th class="num">Mediana mínimo</th><th class="num">Vacantes oficiales</th><th>Estabilidad</th></tr></thead><tbody id="m-income-rows"><tr><td colspan="6">Calculando con los datos disponibles…</td></tr></tbody></table></div>
-          <p class="m-note">Cómo se ordena: menor mediana de puntaje mínimo = más accesible históricamente; menor variación entre mínimos = más estable; más vacantes oficiales = mayor disponibilidad de plazas. Los componentes se normalizan para comparar carreras de escala compatible. Un dato ausente no se convierte en cero. Arquitectura se separa por su escala distinta.</p>
+          <div id="m-income-compare" class="m-income-compare" aria-live="polite"></div>
+          <div class="tabla-scroll"><table class="tabla-top m-income-table"><thead><tr><th>Pos.</th><th>Carrera</th><th class="num">Índice</th><th class="num">Mediana mínimo</th><th class="num">Procesos usados</th><th class="num">Vacantes oficiales</th><th>Estabilidad</th><th>Calidad de datos</th></tr></thead><tbody id="m-income-rows"><tr><td colspan="8">Calculando con los datos disponibles…</td></tr></tbody></table></div>
+          <div id="m-income-evidence" class="m-income-evidence" aria-live="polite"></div>
+          <p class="m-note">Cómo se ordena: menor mediana de puntaje mínimo = más accesible históricamente; menor variación entre mínimos = más estable; más vacantes oficiales = mayor disponibilidad de plazas. Los componentes se normalizan para comparar carreras de escala compatible. Un dato ausente no se convierte en cero. Arquitectura se separa por su escala distinta. La cobertura mide cuántos procesos tienen puntaje publicado, no la probabilidad de admisión.</p>
           <button id="m-income-report" type="button">Imprimir / guardar Tu Ingreso en PDF</button>
         </div>
       </section>
