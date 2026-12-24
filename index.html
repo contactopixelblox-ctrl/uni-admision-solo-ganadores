@@ -405,7 +405,25 @@ footer.page-foot p.ecosistema a{display:inline-block; margin:2px 0; font-weight:
           <div id="m-targets" class="m-targets"></div>
         </div>
         <div class="card"><h3>Ingresantes por proceso</h3><div id="m-chart-ing"></div></div>
-        <div class="card"><h3>Segunda opción formal</h3><div id="m-second"></div></div>
+        <div class="card">
+          <h3>Recomendador de alternativas</h3>
+          <p class="m-note">Elige un área de interés para equilibrar afinidad y datos de admisión. La recomendación es orientativa, no una evaluación vocacional.</p>
+          <label class="m-interest-label">Área de interés
+            <select id="m-interest">
+              <option value="auto">Afinidad con mi carrera principal</option>
+              <option value="computacion">Programación, algoritmos y datos</option>
+              <option value="ambiente">Ambiente, sostenibilidad y territorio</option>
+              <option value="ciencias">Ciencias y matemática</option>
+              <option value="ingenieria">Tecnología, diseño e ingeniería</option>
+              <option value="gestion">Industria, gestión y economía</option>
+            </select>
+          </label>
+          <h3>Segunda prioridad formal</h3>
+          <div id="m-second"></div>
+          <h3>Plan C · alternativa fuera de las prioridades formales</h3>
+          <div id="m-third"></div>
+          <p class="m-note">El Reglamento General de Admisión (art. 43) permite elegir hasta 2 especialidades de la misma facultad. El Plan C es una alternativa para explorar, no una tercera prioridad de inscripción.</p>
+        </div>
         <div class="card m-controls"><button id="m-csv">⬇ Descargar datos (CSV)</button><button id="m-report">🖨 Generar informe PDF</button></div>
         <p class="m-note">🔴 Mínimo más de 30 puntos por encima · 🟡 diferencia de 30 puntos o menos · 🟢 más de 30 puntos por debajo.<br><b>Importante:</b> los mínimos históricos de 2022-1 a 2026-1 incluyen todas las modalidades; 2026-2 corresponde al ordinario. Las vacantes solo se muestran cuando existe un cuadro oficial verificado. Arquitectura usa otra escala.</p>
         <ul id="m-list"></ul>
