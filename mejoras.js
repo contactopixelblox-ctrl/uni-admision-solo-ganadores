@@ -383,12 +383,19 @@ function csv(){
     ["Proyeccion siguiente proceso","Rango inferior proyeccion","Rango superior proyeccion","Procesos usados","Calidad de datos"]
   );
   var body=Object.keys(rows).sort().map(function(n){
-    return [title(n),facultad(n)]
+    var values=[title(n),facultad(n)]
       .concat(exams.map(function(x){return rows[n].min[x];}))
       .concat(exams.map(function(x){return rows[n].ing[x];}))
       .concat(exams.map(function(x){return rows[n].vac[x];}));
     var forecast=forecastFor(n);
-    body[body.length-1].push(forecast&&!forecast.insufficient?Math.round(forecast.projected):null,forecast&&!forecast.insufficient?Math.round(forecast.lower):null,forecast&&!forecast.insufficient?Math.round(forecast.upper):null,forecast&&!forecast.insufficient?forecast.n:null,forecast&&!forecast.insufficient?forecast.confidence:null);
+    values.push(
+      forecast&&!forecast.insufficient?Math.round(forecast.projected):null,
+      forecast&&!forecast.insufficient?Math.round(forecast.lower):null,
+      forecast&&!forecast.insufficient?Math.round(forecast.upper):null,
+      forecast&&!forecast.insufficient?forecast.n:null,
+      forecast&&!forecast.insufficient?forecast.confidence:null
+    );
+    return values;
   });
   var q=function(v){return '"'+(v==null?"":String(v).replace(/"/g,'""'))+'"';};
   save("comparativa-uni.csv","\ufeff"+[head].concat(body,[[NOTE]]).map(function(r){return r.map(q).join(",");}).join("\r\n"),"text/csv");
