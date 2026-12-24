@@ -380,16 +380,52 @@ footer.page-foot p.ecosistema a{display:inline-block; margin:2px 0; font-weight:
       <section id="comparador">
         <h2>Compara con tu carrera</h2>
         <div class="card">
-          <div class="m-controls">
+          <div class="m-controls m-controls-main">
             <label>Mi carrera<select id="m-base"></select></label>
             <label>Examen<select id="m-exam"></select></label>
-            <label>Comparar en gráfico con<select id="m-pick"></select></label>
+            <div class="m-compare-control">
+              <label for="m-filter">Carreras para comparar (hasta 6 en total)</label>
+              <input id="m-filter" type="search" placeholder="Buscar carrera…">
+              <div id="m-picks" class="m-pick-list" aria-label="Seleccionar carreras para comparar"></div>
+              <p class="m-note" id="m-pick-count">La carrera principal se compara con las seleccionadas.</p>
+            </div>
           </div>
         </div>
-        <div class="card"><h3>Evolución del mínimo</h3><p class="m-note" id="m-legend"></p><div id="m-chart-min"></div><h3>Ingresantes</h3><div id="m-chart-ing"></div></div>
-        <div class="card"><h3>Segunda opción</h3><div id="m-second"></div></div>
-        <div class="card m-controls"><button id="m-csv">⬇ Descargar datos (CSV)</button><button id="m-report">⬇ Descargar informe</button></div>
-        <p class="m-note">🔴 pide más de 30 puntos por encima · 🟡 a 30 puntos o menos · 🟢 más de 30 por debajo.<br><b>Ojo:</b> de 2022-1 a 2026-1 el mínimo incluye todas las modalidades; 2026-2 solo el ordinario. Arquitectura usa otra escala.</p>
+        <div class="card"><h3>Evolución del puntaje mínimo</h3><p class="m-note" id="m-legend"></p><div id="m-chart-min"></div></div>
+        <div class="card"><h3>Vacantes del Examen General</h3><p class="m-note" id="m-vac-note"></p><div id="m-chart-vac"></div></div>
+        <div class="card"><h3>Proyección del siguiente proceso comparable</h3><p class="m-note" id="m-forecast-note"></p><div id="m-forecast"></div></div>
+        <div class="card">
+          <h3>Tu objetivo recomendado por prueba</h3>
+          <p class="m-note">Introduce tu promedio reciente en simulacros para Aptitud Académica y Humanidades, Matemática y Física y Química. Los datos se guardan solo en este dispositivo.</p>
+          <div class="m-score-grid">
+            <label>Aptitud Académica y Humanidades<input id="m-score-aa" type="number" min="0" max="600" step="1" inputmode="numeric" placeholder="0 a 600"></label>
+            <label>Matemática<input id="m-score-math" type="number" min="0" max="600" step="1" inputmode="numeric" placeholder="0 a 600"></label>
+            <label>Física y Química<input id="m-score-fq" type="number" min="0" max="600" step="1" inputmode="numeric" placeholder="0 a 600"></label>
+          </div>
+          <div id="m-targets" class="m-targets"></div>
+        </div>
+        <div class="card"><h3>Ingresantes por proceso</h3><div id="m-chart-ing"></div></div>
+        <div class="card">
+          <h3>Recomendador de alternativas</h3>
+          <p class="m-note">El índice combina afinidad temática (55%), compatibilidad estadística de puntajes (30%) y vacantes oficiales (15% cuando hay dato). No es probabilidad de ingreso ni evaluación vocacional; revisa también las mallas curriculares.</p>
+          <label class="m-interest-label">Área de interés
+            <select id="m-interest">
+              <option value="auto">Afinidad con mi carrera principal</option>
+              <option value="computacion">Programación, algoritmos y datos</option>
+              <option value="ambiente">Ambiente, sostenibilidad y territorio</option>
+              <option value="ciencias">Ciencias y matemática</option>
+              <option value="ingenieria">Tecnología, diseño e ingeniería</option>
+              <option value="gestion">Industria, gestión y economía</option>
+            </select>
+          </label>
+          <h3>Segunda prioridad formal</h3>
+          <div id="m-second"></div>
+          <h3>Plan C · alternativa fuera de las prioridades formales</h3>
+          <div id="m-third"></div>
+          <p class="m-note">El Reglamento General de Admisión (art. 43) permite elegir hasta 2 especialidades de la misma facultad. <a href="https://cdnuni.uni.edu.pe/dn/laravel/storage/app/archivos_dn/R.R.%20N%C2%B01993-2025-UNI-DN.pdf" target="_blank" rel="noopener">Consultar reglamento oficial</a>. El Plan C es una alternativa para explorar, no una tercera prioridad de inscripción.</p>
+        </div>
+        <div class="card m-controls"><button id="m-csv">⬇ Descargar datos (CSV)</button><button id="m-report">🖨 Generar informe PDF</button></div>
+        <p class="m-note">🔴 Mínimo más de 30 puntos por encima · 🟡 diferencia de 30 puntos o menos · 🟢 más de 30 puntos por debajo.<br><b>Importante:</b> los mínimos históricos de 2022-1 a 2026-1 incluyen todas las modalidades; 2026-2 corresponde al ordinario. Las vacantes solo se muestran cuando existe un cuadro oficial verificado. Arquitectura usa otra escala.</p>
         <ul id="m-list"></ul>
       </section>
 
