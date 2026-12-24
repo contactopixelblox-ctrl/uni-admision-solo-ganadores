@@ -393,6 +393,17 @@ footer.page-foot p.ecosistema a{display:inline-block; margin:2px 0; font-weight:
         </div>
         <div class="card"><h3>Evolución del puntaje mínimo</h3><p class="m-note" id="m-legend"></p><div id="m-chart-min"></div></div>
         <div class="card"><h3>Vacantes del Examen General</h3><p class="m-note" id="m-vac-note"></p><div id="m-chart-vac"></div></div>
+        <div class="card"><h3>Proyección del siguiente proceso comparable</h3><p class="m-note" id="m-forecast-note"></p><div id="m-forecast"></div></div>
+        <div class="card">
+          <h3>Tu objetivo recomendado por prueba</h3>
+          <p class="m-note">Introduce tu promedio reciente en simulacros para Aptitud Académica y Humanidades, Matemática y Física y Química. Los datos se guardan solo en este dispositivo.</p>
+          <div class="m-score-grid">
+            <label>Aptitud Académica y Humanidades<input id="m-score-aa" type="number" min="0" max="600" step="1" inputmode="numeric" placeholder="0 a 600"></label>
+            <label>Matemática<input id="m-score-math" type="number" min="0" max="600" step="1" inputmode="numeric" placeholder="0 a 600"></label>
+            <label>Física y Química<input id="m-score-fq" type="number" min="0" max="600" step="1" inputmode="numeric" placeholder="0 a 600"></label>
+          </div>
+          <div id="m-targets" class="m-targets"></div>
+        </div>
         <div class="card"><h3>Ingresantes por proceso</h3><div id="m-chart-ing"></div></div>
         <div class="card"><h3>Segunda opción formal</h3><div id="m-second"></div></div>
         <div class="card m-controls"><button id="m-csv">⬇ Descargar datos (CSV)</button><button id="m-report">🖨 Generar informe PDF</button></div>
