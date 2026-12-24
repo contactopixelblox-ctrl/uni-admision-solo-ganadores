@@ -248,6 +248,102 @@ function vacancyBars(ex){
     track.appendChild(fill);item.appendChild(head);item.appendChild(track);host.appendChild(item);
   });
 }
+function median(values){
+  if(!values.length)return 0;
+  var a=values.slice().sort(function(x,y){return x-y;}),m=Math.floor(a.length/2);
+  return a.length%2?a[m]:(a[m-1]+a[m])/2;
+}
+function forecastFor(n){
+  if(!rows[n]||special(n))return null;
+  var values=exams.map(function(ex){return {exam:ex,value:rows[n].min[ex]};})
+    .filter(function(x){return x.value!=null;});
+  if(values.length<3)return {insufficient:true,n:values.length};
+  var tail=values.slice(-6);
+  var diffs=[];
+  for(var i=1;i<tail.length;i++)diffs.push(tail[i].value-tail[i-1].value);
+  var recent=diffs.slice(-4);
+  var delta=median(recent);
+  var mad=median(recent.map(function(x){return Math.abs(x-delta);}));
+  var margin=Math.max(25,1.4826*mad);
+  var last=values[values.length-1].value;
+  var projected=Math.max(0,Math.min(1800,last+delta));
+  var lower=Math.max(0,projected-margin);
+  var upper=Math.min(1800,projected+margin);
+  return {
+    insufficient:false,last:last,lastExam:values[values.length-1].exam,
+    projected:projected,change:projected-last,lower:lower,upper:upper,
+    n:values.length,confidence:values.length>=8?"media":values.length>=5?"limitada":"baja"
+  };
+}
+function drawForecast(){
+  var host=el("m-forecast");
+  var note=el("m-forecast-note");
+  var names=selectedNames();
+  var body=names.map(function(n){
+    var f=forecastFor(n);
+    if(!f)return "<tr><td>"+esc(title(n))+"</td><td colspan=\"6\">No se proyecta: Arquitectura utiliza otra escala de puntaje.</td></tr>";
+    if(f.insufficient)return "<tr><td>"+esc(title(n))+"</td><td colspan=\"6\">Datos insuficientes ("+f.n+" procesos con puntaje).</td></tr>";
+    var delta=(f.change>0?"+":"")+Math.round(f.change);
+    return "<tr><td>"+esc(title(n))+"</td><td>"+Math.round(f.last).toLocaleString("es-PE")+"</td><td><b>"+Math.round(f.projected).toLocaleString("es-PE")+"</b></td><td>"+delta+"</td><td>"+Math.round(f.lower)+"–"+Math.round(f.upper)+"</td><td>"+f.n+"</td><td>"+f.confidence+"</td></tr>";
+  }).join("");
+  host.innerHTML='<div class="m-table-scroll"><table class="m-forecast-table"><thead><tr><th>Carrera</th><th>Último mínimo</th><th>Proyección</th><th>Variación</th><th>Rango orientativo</th><th>Procesos</th><th>Datos</th></tr></thead><tbody>'+body+'</tbody></table></div>';
+  note.textContent="Estimación exploratoria para el siguiente proceso comparable: mediana de los cambios recientes entre mínimos, usando hasta 6 procesos. El rango refleja la dispersión de esos cambios; no es un intervalo probabilístico ni predice futuras vacantes o demanda.";
+}
+function allocateTargets(scores,total){
+  var targets=scores.slice(),current=scores.reduce(function(a,b){return a+b;},0);
+  var gap=Math.max(0,total-current),active=[0,1,2],guard=0;
+  while(gap>0.01&&active.length&&guard<5){
+    guard++;
+    var weights=active.map(function(i){return Math.max(0.08,(600-targets[i])/600);});
+    var weightSum=weights.reduce(function(a,b){return a+b;},0),used=0,next=[];
+    active.forEach(function(i,k){
+      var capacity=600-targets[i];
+      var share=gap*weights[k]/weightSum;
+      var add=Math.min(capacity,share);
+      targets[i]+=add;used+=add;
+      if(capacity-add>0.01)next.push(i);
+    });
+    if(used<=0.01)break;
+    gap-=used;active=next;
+  }
+  return targets.map(function(x){return Math.min(600,Math.round(x));});
+}
+function drawTargets(){
+  var host=el("m-targets");
+  if(special(base)){
+    host.textContent="La recomendación por tres pruebas no se aplica directamente a Arquitectura, que utiliza una escala y evaluación vocacional diferenciadas.";
+    return;
+  }
+  var ids=["m-score-aa","m-score-math","m-score-fq"];
+  var scores=ids.map(function(id){
+    var value=el(id).value;
+    return value===""?null:Number(value);
+  });
+  if(scores.some(function(x){return x==null||!Number.isFinite(x)||x<0||x>600;})){
+    host.textContent="Completa los tres promedios (entre 0 y 600) para calcular una distribución de objetivos.";
+    return;
+  }
+  var forecast=forecastFor(base);
+  if(!forecast||forecast.insufficient){
+    host.textContent="Aún no hay suficientes mínimos históricos comparables para calcular un objetivo total personalizado para esta carrera.";
+    return;
+  }
+  var current=scores.reduce(function(a,b){return a+b;},0);
+  var safety=Math.max(30,forecast.projected*0.03);
+  var recommended=Math.min(1800,Math.ceil((forecast.projected+safety)/5)*5);
+  var targetTotal=Math.max(current,recommended);
+  var targets=allocateTargets(scores,targetTotal);
+  var labels=["Aptitud Académica y Humanidades","Matemática","Física y Química"];
+  var html='<p class="m-target-summary">Promedio actual: <b>'+Math.round(current)+' / 1800</b> · Objetivo de preparación: <b>'+Math.round(targetTotal)+' / 1800</b></p>';
+  html+='<div class="m-target-list">';
+  targets.forEach(function(value,i){
+    html+='<div class="m-target-row"><div class="m-target-head"><span>'+labels[i]+'</span><b>'+value+' / 600</b></div><div class="m-target-track"><span style="width:'+(100*value/600)+'%"></span></div><small>Promedio actual: '+Math.round(scores[i])+' / 600</small></div>';
+  });
+  html+='</div><p class="m-note">El objetivo total suma un margen de preparación del 3% sobre la proyección (mínimo 30 puntos). El reparto asigna una mayor parte de la mejora a las pruebas con menor promedio y respeta el máximo de 600. Es una guía de estudio, no un puntaje oficial ni una garantía de ingreso.</p>';
+  if(current>=recommended)html+='<p class="m-note"><b>Vas por encima del objetivo estimado:</b> la recomendación es mantener tus promedios y evitar descuidar ninguna prueba.</p>';
+  host.innerHTML=html;
+}
+
 function drawDetail(){
   renderLegend();
   var minChart=svgChart("min","Evolución de puntaje mínimo por carrera");
@@ -259,6 +355,8 @@ function drawDetail(){
   if(ingChart)el("m-chart-ing").appendChild(ingChart);
   else el("m-chart-ing").textContent="No hay datos de ingresantes comparables para esta selección.";
   vacancyBars(el("m-exam").value);
+  drawForecast();
+  drawTargets();
   el("m-second").innerHTML=second();
 }
 function second(){
@@ -281,13 +379,16 @@ function csv(){
   var head=["Carrera","Facultad"].concat(
     exams.map(function(x){return "Minimo "+x;}),
     exams.map(function(x){return "Ingresantes "+x;}),
-    exams.map(function(x){return "Vacantes Examen General "+x;})
+    exams.map(function(x){return "Vacantes Examen General "+x;}),
+    ["Proyeccion siguiente proceso","Rango inferior proyeccion","Rango superior proyeccion","Procesos usados","Calidad de datos"]
   );
   var body=Object.keys(rows).sort().map(function(n){
     return [title(n),facultad(n)]
       .concat(exams.map(function(x){return rows[n].min[x];}))
       .concat(exams.map(function(x){return rows[n].ing[x];}))
       .concat(exams.map(function(x){return rows[n].vac[x];}));
+    var forecast=forecastFor(n);
+    body[body.length-1].push(forecast&&!forecast.insufficient?Math.round(forecast.projected):null,forecast&&!forecast.insufficient?Math.round(forecast.lower):null,forecast&&!forecast.insufficient?Math.round(forecast.upper):null,forecast&&!forecast.insufficient?forecast.n:null,forecast&&!forecast.insufficient?forecast.confidence:null);
   });
   var q=function(v){return '"'+(v==null?"":String(v).replace(/"/g,'""'))+'"';};
   save("comparativa-uni.csv","\ufeff"+[head].concat(body,[[NOTE]]).map(function(r){return r.map(q).join(",");}).join("\r\n"),"text/csv");
@@ -302,6 +403,8 @@ function report(){
   var minSvg=el("m-chart-min").querySelector("svg");
   var ingSvg=el("m-chart-ing").querySelector("svg");
   var legendHtml=el("m-legend").innerHTML;
+  var forecastHtml=el("m-forecast").innerHTML;
+  var targetsHtml=el("m-targets").innerHTML;
   var minHtml=minSvg?minSvg.outerHTML:"<p>No hay puntajes comparables disponibles.</p>";
   var ingHtml=ingSvg?ingSvg.outerHTML:"<p>No hay datos de ingresantes disponibles.</p>";
   var vacHtml=el("m-chart-vac").innerHTML||"<p>No hay vacantes verificadas para este proceso.</p>";
@@ -312,7 +415,7 @@ function report(){
     '<div class="kpis"><div class="kpi"><span class="muted">Carreras comparadas</span><b>'+names.length+'</b></div><div class="kpi"><span class="muted">Procesos históricos</span><b>'+exams.length+'</b></div><div class="kpi"><span class="muted">Vacantes oficiales disponibles</span><b>'+Object.keys(rows).filter(function(n){return rows[n].vac[ex]!=null;}).length+'</b></div></div>'+
     '<h2>Resumen del proceso seleccionado</h2><table><tr><th>Carrera</th><th>Facultad</th><th>Puntaje mínimo</th><th>Ingresantes</th><th>Vacantes Examen General</th><th>Comparación</th></tr>'+table+'</table>'+
     '<div class="chart-grid"><section class="chart"><h2>Evolución del puntaje mínimo</h2><div class="m-legend">'+legendHtml+'</div>'+minHtml+'</section><section class="chart"><h2>Ingresantes por proceso</h2><div class="m-legend">'+legendHtml+'</div>'+ingHtml+'</section></div>'+
-    '<section class="chart" style="margin-top:14px"><h2>Vacantes del Examen General</h2>'+vacHtml+'</section>'+
+    '<section class="chart" style="margin-top:14px"><h2>Vacantes del Examen General</h2>'+vacHtml+'</section><section class="chart" style="margin-top:14px"><h2>Proyección del siguiente proceso comparable</h2><p>'+esc(el("m-forecast-note").textContent)+'</p>'+forecastHtml+'</section><section class="chart" style="margin-top:14px"><h2>Objetivo personalizado por prueba</h2>'+targetsHtml+'</section>'+
     '<p class="note">'+esc(NOTE)+'<br>Vacantes 2026-2: <a href="https://admision.uni.edu.pe/wp-content/uploads/2026/06/CUADRO-VACANTES-2026-2.pdf">Cuadro oficial de Vacantes UNI 2026-2</a>. Las vacantes de otros procesos no se muestran porque no se ha incorporado un cuadro oficial verificable.<br>Proyecto independiente, sin afiliación con la UNI.</p>'+
     '<script>window.onload=function(){setTimeout(function(){try{window.focus();window.print();}catch(e){}},500)};<\/script></body></html>';
   var win=window.open("","_blank");
@@ -337,6 +440,14 @@ function init(){
   el("m-filter").addEventListener("input",drawPickOptions);
   el("m-csv").addEventListener("click",csv);
   el("m-report").addEventListener("click",report);
+  ["m-score-aa","m-score-math","m-score-fq"].forEach(function(id){
+    var input=el(id),key="mi-ruta-uni-"+id;
+    try{var saved=localStorage.getItem(key);if(saved!==null)input.value=saved;}catch(e){}
+    input.addEventListener("input",function(){
+      try{localStorage.setItem(key,input.value);}catch(e){}
+      drawTargets();
+    });
+  });
   drawPickOptions();drawList();drawDetail();
 }
 fetch("data/stats.json",{cache:"no-store"})
