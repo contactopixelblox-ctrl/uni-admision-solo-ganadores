@@ -163,7 +163,7 @@ function makeChartFrame(svg){
   inner.appendChild(svg);outer.appendChild(inner);return outer;
 }
 function svgChart(key,label){
-  var names=selectedNames().filter(function(n){return special(n)===special(base);});
+  var names=selectedNames().filter(function(n){return key!=="min"||special(n)===special(base);});
   var vals=[];
   names.forEach(function(n){exams.forEach(function(x){var v=rows[n][key][x];if(v!=null)vals.push(Number(v));});});
   if(!vals.length)return null;
