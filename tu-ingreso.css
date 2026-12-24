@@ -52,3 +52,11 @@
 @media(max-width:600px){.doc-guide{grid-template-columns:76px minmax(0,1fr)}.doc-character{width:76px;height:88px}.doc-owl{width:100%;height:100%}}
 @media(prefers-reduced-motion:reduce){.doc-owl,.owl-shadow,.owl-eye,.owl-sparkle,.wing-left,.wing-right{animation:none!important}.doc-owl{transform:none}}
 @media print{.doc-owl,.owl-shadow,.owl-eye,.owl-sparkle,.wing-left,.wing-right{animation:none!important}}
+
+/* Resaltar la carrera elegida para que el cambio de selección sea visible */
+.bar-row.selected-career{padding:7px 9px;margin:0 -9px;border:1px solid #9dce82;border-radius:10px;background:#f0ffe8}
+.bar-row.selected-career .bar-name{font-weight:850;color:#245c22}
+.bar-row.selected-career .bar-track{background:#dcefd1}
+.bar-row.selected-career .bar-fill{background:linear-gradient(90deg,#329d24,#73d24a)}
+@media(prefers-color-scheme:dark){.bar-row.selected-career{background:#183018;border-color:#4e8f43}.bar-row.selected-career .bar-name{color:#b8f2a3}.bar-row.selected-career .bar-track{background:#263d25}}
+@media print{.bar-row.selected-career{background:#fff;border-color:#777}}
