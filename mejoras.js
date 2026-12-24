@@ -422,13 +422,13 @@ function recommendationFor(n,ex){
 }
 function recommendationCards(candidates,ex){
   if(!candidates.length)return "<p>No hay alternativas comparables con datos suficientes en "+esc(ex)+".</p>";
-  return '<div class="m-rec-list">'+candidates.slice(0,3).map(function(n,i){
+  return '<p class="m-rec-caveat">El índice orientativo combina afinidad temática (55 %), compatibilidad estadística de puntajes cuando la escala coincide (30 %) y vacantes oficiales disponibles (15 %). No representa probabilidad de ingreso ni reemplaza la elección personal. Si no hay vacantes oficiales para el proceso, el componente de vacantes es neutro.</p><div class="m-rec-list">'+candidates.slice(0,3).map(function(n,i){
     var r=recommendationFor(n,ex),reasons=["Afinidad temática "+r.affinity+"/100","Compatibilidad estadística "+r.feasibility+"/100"];
     if(r.vacancies!=null)reasons.push(r.vacancies+" vacantes oficiales de Examen General en 2026-2");
     else reasons.push("vacantes no disponibles para el proceso seleccionado");
     var diff=!r.sameScale?"no comparable por escala distinta":(r.min!=null&&r.baseMin!=null?(r.min-r.baseMin>0?"+":"")+(r.min-r.baseMin)+" pts frente a la carrera principal":"mínimo no disponible");
     var minText=r.min==null?"—":(r.sameScale?Math.round(r.min)+" pts":"escala distinta");
-    return '<article class="m-rec-card"><div class="m-rec-head"><b>'+(i+1)+'. '+esc(title(n))+'</b><strong>Índice '+r.score+'/100</strong></div><p>'+esc(reasons.join(" · "))+'</p><small>Mínimo '+esc(ex)+': '+minText+" · Diferencia: "+esc(diff)+'</small></article>';
+    return '<article class="m-rec-card"><div class="m-rec-head"><b>'+(i+1)+'. '+esc(title(n))+'</b><strong>Índice orientativo '+r.score+'/100</strong></div><p>'+esc(reasons.join(" · "))+'</p><small>Mínimo '+esc(ex)+': '+minText+" · Diferencia: "+esc(diff)+'</small></article>';
   }).join("")+'</div>';
 }
 function drawAlternatives(){
