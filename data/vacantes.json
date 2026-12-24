@@ -1,0 +1,953 @@
+{
+  "metadata": {
+    "title": "Cuadro de Vacantes 2026-2",
+    "issuing_body": "Universidad Nacional de Ingeniería — Dirección de Admisión",
+    "signed_date": "2026-01-15",
+    "source_url": "https://admision.uni.edu.pe/wp-content/uploads/2026/06/CUADRO-VACANTES-2026-2.pdf",
+    "notes": [
+      "Solo se incorpora información publicada en el cuadro oficial.",
+      "Las vacantes del Examen General se distinguen de las vacantes de ingreso directo CEPRE y de modalidades extraordinarias.",
+      "T1+T2 representa vacantes por especialidad en las modalidades ordinarias y extraordinarias descritas en la Tabla 01.",
+      "Las vacantes supernumerarias y su CVF se conservan como una categoría separada según la Tabla 02.",
+      "No se incluyen procesos históricos sin un cuadro oficial verificado."
+    ]
+  },
+  "processes": {
+    "2026-2": {
+      "source_table_1_totals": {
+        "examen_general": 641,
+        "ingreso_directo_cepre": 402,
+        "primeros_puestos": 72,
+        "convenio_andres_bello": 51,
+        "diploma_bachillerato_internacional": 53,
+        "t1": 1219,
+        "personas_con_discapacidad": 63,
+        "plan_integral_reparaciones": 64,
+        "deportista_calificado_alto_nivel": 53,
+        "t2": 180,
+        "t1_mas_t2": 1399
+      },
+      "source_table_2_total_cvf": 1630,
+      "careers": [
+        {
+          "code": "A1",
+          "faculty": "FAUA",
+          "name": "ARQUITECTURA",
+          "modalities": {
+            "examen_general": 23,
+            "ingreso_directo_cepre": 16,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 2,
+            "diploma_bachillerato_internacional": 2,
+            "t1": 45,
+            "personas_con_discapacidad": 3,
+            "plan_integral_reparaciones": 3,
+            "deportista_calificado_alto_nivel": 3,
+            "t2": 9,
+            "t1_mas_t2": 54
+          },
+          "supernumerary": {
+            "traslado_externo": 1,
+            "traslado_universidades_no_licenciadas": 3,
+            "titulado_graduado_uni": "TODOS LOS INSCRITOS",
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 2,
+            "convenio_diplomatico": 1,
+            "cvf_total": 62
+          }
+        },
+        {
+          "code": "A2",
+          "faculty": "FAUA",
+          "name": "URBANISMO",
+          "modalities": {
+            "examen_general": 15,
+            "ingreso_directo_cepre": 12,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 2,
+            "diploma_bachillerato_internacional": 2,
+            "t1": 33,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 2,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 5,
+            "t1_mas_t2": 38
+          },
+          "supernumerary": {
+            "traslado_externo": 1,
+            "traslado_universidades_no_licenciadas": 0,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 0,
+            "cepre_uni_juliaca": 2,
+            "convenio_diplomatico": 1,
+            "cvf_total": 43
+          }
+        },
+        {
+          "code": "N1",
+          "faculty": "FC",
+          "name": "FÍSICA",
+          "modalities": {
+            "examen_general": 10,
+            "ingreso_directo_cepre": 7,
+            "primeros_puestos": 1,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 20,
+            "personas_con_discapacidad": 1,
+            "plan_integral_reparaciones": 1,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 3,
+            "t1_mas_t2": 23
+          },
+          "supernumerary": {
+            "traslado_externo": 1,
+            "traslado_universidades_no_licenciadas": 3,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 0,
+            "cvf_total": 30
+          }
+        },
+        {
+          "code": "N2",
+          "faculty": "FC",
+          "name": "MATEMÁTICA",
+          "modalities": {
+            "examen_general": 10,
+            "ingreso_directo_cepre": 7,
+            "primeros_puestos": 1,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 20,
+            "personas_con_discapacidad": 1,
+            "plan_integral_reparaciones": 1,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 3,
+            "t1_mas_t2": 23
+          },
+          "supernumerary": {
+            "traslado_externo": 1,
+            "traslado_universidades_no_licenciadas": 3,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 0,
+            "cvf_total": 30
+          }
+        },
+        {
+          "code": "N3",
+          "faculty": "FC",
+          "name": "QUÍMICA",
+          "modalities": {
+            "examen_general": 10,
+            "ingreso_directo_cepre": 7,
+            "primeros_puestos": 1,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 20,
+            "personas_con_discapacidad": 1,
+            "plan_integral_reparaciones": 1,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 3,
+            "t1_mas_t2": 23
+          },
+          "supernumerary": {
+            "traslado_externo": 1,
+            "traslado_universidades_no_licenciadas": 3,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 0,
+            "cvf_total": 30
+          }
+        },
+        {
+          "code": "N5",
+          "faculty": "FC",
+          "name": "INGENIERÍA FÍSICA",
+          "modalities": {
+            "examen_general": 10,
+            "ingreso_directo_cepre": 7,
+            "primeros_puestos": 1,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 20,
+            "personas_con_discapacidad": 1,
+            "plan_integral_reparaciones": 1,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 3,
+            "t1_mas_t2": 23
+          },
+          "supernumerary": {
+            "traslado_externo": 1,
+            "traslado_universidades_no_licenciadas": 3,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 0,
+            "cvf_total": 30
+          }
+        },
+        {
+          "code": "N6",
+          "faculty": "FC",
+          "name": "CIENCIA DE LA COMPUTACIÓN",
+          "modalities": {
+            "examen_general": 10,
+            "ingreso_directo_cepre": 7,
+            "primeros_puestos": 1,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 20,
+            "personas_con_discapacidad": 1,
+            "plan_integral_reparaciones": 1,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 3,
+            "t1_mas_t2": 23
+          },
+          "supernumerary": {
+            "traslado_externo": 1,
+            "traslado_universidades_no_licenciadas": 3,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 0,
+            "cvf_total": 30
+          }
+        },
+        {
+          "code": "S1",
+          "faculty": "FIA",
+          "name": "INGENIERÍA SANITARIA",
+          "modalities": {
+            "examen_general": 14,
+            "ingreso_directo_cepre": 9,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 27,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 2,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 5,
+            "t1_mas_t2": 32
+          },
+          "supernumerary": {
+            "traslado_externo": 1,
+            "traslado_universidades_no_licenciadas": 1,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 1,
+            "cvf_total": 38
+          }
+        },
+        {
+          "code": "S2",
+          "faculty": "FIA",
+          "name": "INGENIERÍA DE HIGIENE Y SEGURIDAD INDUSTRIAL",
+          "modalities": {
+            "examen_general": 14,
+            "ingreso_directo_cepre": 9,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 27,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 2,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 5,
+            "t1_mas_t2": 32
+          },
+          "supernumerary": {
+            "traslado_externo": 1,
+            "traslado_universidades_no_licenciadas": 1,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 1,
+            "cvf_total": 38
+          }
+        },
+        {
+          "code": "S3",
+          "faculty": "FIA",
+          "name": "INGENIERÍA AMBIENTAL",
+          "modalities": {
+            "examen_general": 14,
+            "ingreso_directo_cepre": 9,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 27,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 2,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 5,
+            "t1_mas_t2": 32
+          },
+          "supernumerary": {
+            "traslado_externo": 1,
+            "traslado_universidades_no_licenciadas": 1,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 1,
+            "cvf_total": 38
+          }
+        },
+        {
+          "code": "C1",
+          "faculty": "FIC",
+          "name": "INGENIERÍA CIVIL",
+          "modalities": {
+            "examen_general": 47,
+            "ingreso_directo_cepre": 32,
+            "primeros_puestos": 5,
+            "convenio_andres_bello": 5,
+            "diploma_bachillerato_internacional": 5,
+            "t1": 94,
+            "personas_con_discapacidad": 6,
+            "plan_integral_reparaciones": 5,
+            "deportista_calificado_alto_nivel": 5,
+            "t2": 16,
+            "t1_mas_t2": 110
+          },
+          "supernumerary": {
+            "traslado_externo": 0,
+            "traslado_universidades_no_licenciadas": 3,
+            "titulado_graduado_uni": 0,
+            "titulado_graduado_otra_universidad": 0,
+            "cepre_uni_juliaca": 6,
+            "convenio_diplomatico": 1,
+            "cvf_total": 120
+          }
+        },
+        {
+          "code": "E1",
+          "faculty": "FIEECS",
+          "name": "INGENIERÍA ECONÓMICA",
+          "modalities": {
+            "examen_general": 21,
+            "ingreso_directo_cepre": 14,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 2,
+            "diploma_bachillerato_internacional": 2,
+            "t1": 41,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 2,
+            "deportista_calificado_alto_nivel": 2,
+            "t2": 6,
+            "t1_mas_t2": 47
+          },
+          "supernumerary": {
+            "traslado_externo": 2,
+            "traslado_universidades_no_licenciadas": 1,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 1,
+            "cvf_total": 54
+          }
+        },
+        {
+          "code": "E2",
+          "faculty": "FIEECS",
+          "name": "INGENIERÍA ESTADÍSTICA",
+          "modalities": {
+            "examen_general": 24,
+            "ingreso_directo_cepre": 14,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 2,
+            "diploma_bachillerato_internacional": 2,
+            "t1": 44,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 2,
+            "deportista_calificado_alto_nivel": 2,
+            "t2": 6,
+            "t1_mas_t2": 50
+          },
+          "supernumerary": {
+            "traslado_externo": 2,
+            "traslado_universidades_no_licenciadas": 1,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 1,
+            "cvf_total": 57
+          }
+        },
+        {
+          "code": "L1",
+          "faculty": "FIEE",
+          "name": "INGENIERÍA ELÉCTRICA",
+          "modalities": {
+            "examen_general": 18,
+            "ingreso_directo_cepre": 12,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 2,
+            "diploma_bachillerato_internacional": 2,
+            "t1": 36,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 2,
+            "deportista_calificado_alto_nivel": 2,
+            "t2": 6,
+            "t1_mas_t2": 42
+          },
+          "supernumerary": {
+            "traslado_externo": 3,
+            "traslado_universidades_no_licenciadas": 3,
+            "titulado_graduado_uni": 4,
+            "titulado_graduado_otra_universidad": 3,
+            "cepre_uni_juliaca": 2,
+            "convenio_diplomatico": 1,
+            "cvf_total": 58
+          }
+        },
+        {
+          "code": "L2",
+          "faculty": "FIEE",
+          "name": "INGENIERÍA ELECTRÓNICA",
+          "modalities": {
+            "examen_general": 18,
+            "ingreso_directo_cepre": 12,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 2,
+            "diploma_bachillerato_internacional": 2,
+            "t1": 36,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 2,
+            "deportista_calificado_alto_nivel": 2,
+            "t2": 6,
+            "t1_mas_t2": 42
+          },
+          "supernumerary": {
+            "traslado_externo": 3,
+            "traslado_universidades_no_licenciadas": 3,
+            "titulado_graduado_uni": 4,
+            "titulado_graduado_otra_universidad": 3,
+            "cepre_uni_juliaca": 2,
+            "convenio_diplomatico": 1,
+            "cvf_total": 58
+          }
+        },
+        {
+          "code": "L3",
+          "faculty": "FIEE",
+          "name": "INGENIERÍA DE TELECOMUNICACIONES",
+          "modalities": {
+            "examen_general": 18,
+            "ingreso_directo_cepre": 12,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 2,
+            "diploma_bachillerato_internacional": 2,
+            "t1": 36,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 2,
+            "deportista_calificado_alto_nivel": 2,
+            "t2": 6,
+            "t1_mas_t2": 42
+          },
+          "supernumerary": {
+            "traslado_externo": 3,
+            "traslado_universidades_no_licenciadas": 3,
+            "titulado_graduado_uni": 4,
+            "titulado_graduado_otra_universidad": 3,
+            "cepre_uni_juliaca": 2,
+            "convenio_diplomatico": 1,
+            "cvf_total": 58
+          }
+        },
+        {
+          "code": "L4",
+          "faculty": "FIEE",
+          "name": "INGENIERÍA DE CIBERSEGURIDAD",
+          "modalities": {
+            "examen_general": 18,
+            "ingreso_directo_cepre": 12,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 2,
+            "diploma_bachillerato_internacional": 2,
+            "t1": 36,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 2,
+            "deportista_calificado_alto_nivel": 2,
+            "t2": 6,
+            "t1_mas_t2": 42
+          },
+          "supernumerary": {
+            "traslado_externo": 0,
+            "traslado_universidades_no_licenciadas": 0,
+            "titulado_graduado_uni": 0,
+            "titulado_graduado_otra_universidad": 0,
+            "cepre_uni_juliaca": 2,
+            "convenio_diplomatico": 0,
+            "cvf_total": 44
+          }
+        },
+        {
+          "code": "L5",
+          "faculty": "FIEE",
+          "name": "INGENIERÍA BIOMÉDICA",
+          "modalities": {
+            "examen_general": 18,
+            "ingreso_directo_cepre": 12,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 2,
+            "diploma_bachillerato_internacional": 2,
+            "t1": 36,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 2,
+            "deportista_calificado_alto_nivel": 2,
+            "t2": 6,
+            "t1_mas_t2": 42
+          },
+          "supernumerary": {
+            "traslado_externo": 0,
+            "traslado_universidades_no_licenciadas": 0,
+            "titulado_graduado_uni": 0,
+            "titulado_graduado_otra_universidad": 0,
+            "cepre_uni_juliaca": 2,
+            "convenio_diplomatico": 0,
+            "cvf_total": 44
+          }
+        },
+        {
+          "code": "G1",
+          "faculty": "FIGMM",
+          "name": "INGENIERÍA GEOLÓGICA",
+          "modalities": {
+            "examen_general": 20,
+            "ingreso_directo_cepre": 14,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 2,
+            "diploma_bachillerato_internacional": 2,
+            "t1": 40,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 2,
+            "deportista_calificado_alto_nivel": 2,
+            "t2": 6,
+            "t1_mas_t2": 46
+          },
+          "supernumerary": {
+            "traslado_externo": 2,
+            "traslado_universidades_no_licenciadas": 1,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 1,
+            "cvf_total": 53
+          }
+        },
+        {
+          "code": "G2",
+          "faculty": "FIGMM",
+          "name": "INGENIERÍA METALÚRGICA",
+          "modalities": {
+            "examen_general": 17,
+            "ingreso_directo_cepre": 11,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 2,
+            "diploma_bachillerato_internacional": 2,
+            "t1": 34,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 2,
+            "deportista_calificado_alto_nivel": 2,
+            "t2": 6,
+            "t1_mas_t2": 40
+          },
+          "supernumerary": {
+            "traslado_externo": 1,
+            "traslado_universidades_no_licenciadas": 1,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 2,
+            "convenio_diplomatico": 0,
+            "cvf_total": 46
+          }
+        },
+        {
+          "code": "G3",
+          "faculty": "FIGMM",
+          "name": "INGENIERÍA DE MINAS",
+          "modalities": {
+            "examen_general": 17,
+            "ingreso_directo_cepre": 9,
+            "primeros_puestos": 3,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 31,
+            "personas_con_discapacidad": 1,
+            "plan_integral_reparaciones": 1,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 3,
+            "t1_mas_t2": 34
+          },
+          "supernumerary": {
+            "traslado_externo": 1,
+            "traslado_universidades_no_licenciadas": 3,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 1,
+            "cvf_total": 42
+          }
+        },
+        {
+          "code": "I1",
+          "faculty": "FIIS",
+          "name": "INGENIERÍA INDUSTRIAL",
+          "modalities": {
+            "examen_general": 31,
+            "ingreso_directo_cepre": 16,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 2,
+            "t1": 52,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 1,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 4,
+            "t1_mas_t2": 56
+          },
+          "supernumerary": {
+            "traslado_externo": 2,
+            "traslado_universidades_no_licenciadas": 0,
+            "titulado_graduado_uni": 2,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 0,
+            "cvf_total": 62
+          }
+        },
+        {
+          "code": "I2",
+          "faculty": "FIIS",
+          "name": "INGENIERÍA DE SISTEMAS",
+          "modalities": {
+            "examen_general": 31,
+            "ingreso_directo_cepre": 16,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 2,
+            "t1": 52,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 1,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 4,
+            "t1_mas_t2": 56
+          },
+          "supernumerary": {
+            "traslado_externo": 2,
+            "traslado_universidades_no_licenciadas": 0,
+            "titulado_graduado_uni": 2,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 0,
+            "cvf_total": 62
+          }
+        },
+        {
+          "code": "I3",
+          "faculty": "FIIS",
+          "name": "INGENIERÍA DE SOFTWARE",
+          "modalities": {
+            "examen_general": 17,
+            "ingreso_directo_cepre": 7,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 0,
+            "diploma_bachillerato_internacional": 0,
+            "t1": 26,
+            "personas_con_discapacidad": 1,
+            "plan_integral_reparaciones": 0,
+            "deportista_calificado_alto_nivel": 0,
+            "t2": 1,
+            "t1_mas_t2": 27
+          },
+          "supernumerary": {
+            "traslado_externo": 0,
+            "traslado_universidades_no_licenciadas": 0,
+            "titulado_graduado_uni": 0,
+            "titulado_graduado_otra_universidad": 0,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 0,
+            "cvf_total": 28
+          }
+        },
+        {
+          "code": "I4",
+          "faculty": "FIIS",
+          "name": "INGENIERÍA DE INTELIGENCIA ARTIFICIAL",
+          "modalities": {
+            "examen_general": 17,
+            "ingreso_directo_cepre": 10,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 0,
+            "diploma_bachillerato_internacional": 0,
+            "t1": 29,
+            "personas_con_discapacidad": 0,
+            "plan_integral_reparaciones": 0,
+            "deportista_calificado_alto_nivel": 0,
+            "t2": 0,
+            "t1_mas_t2": 29
+          },
+          "supernumerary": {
+            "traslado_externo": 0,
+            "traslado_universidades_no_licenciadas": 0,
+            "titulado_graduado_uni": 0,
+            "titulado_graduado_otra_universidad": 0,
+            "cepre_uni_juliaca": 0,
+            "convenio_diplomatico": 0,
+            "cvf_total": 29
+          }
+        },
+        {
+          "code": "M3",
+          "faculty": "FIM",
+          "name": "INGENIERÍA MECÁNICA",
+          "modalities": {
+            "examen_general": 24,
+            "ingreso_directo_cepre": 12,
+            "primeros_puestos": 4,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 42,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 1,
+            "deportista_calificado_alto_nivel": 2,
+            "t2": 5,
+            "t1_mas_t2": 47
+          },
+          "supernumerary": {
+            "traslado_externo": 1,
+            "traslado_universidades_no_licenciadas": 0,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 2,
+            "convenio_diplomatico": 1,
+            "cvf_total": 53
+          }
+        },
+        {
+          "code": "M4",
+          "faculty": "FIM",
+          "name": "INGENIERÍA MECÁNICA-ELÉCTRICA",
+          "modalities": {
+            "examen_general": 24,
+            "ingreso_directo_cepre": 12,
+            "primeros_puestos": 4,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 42,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 5,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 8,
+            "t1_mas_t2": 50
+          },
+          "supernumerary": {
+            "traslado_externo": 2,
+            "traslado_universidades_no_licenciadas": 0,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 2,
+            "cepre_uni_juliaca": 2,
+            "convenio_diplomatico": 1,
+            "cvf_total": 58
+          }
+        },
+        {
+          "code": "M5",
+          "faculty": "FIM",
+          "name": "INGENIERÍA NAVAL",
+          "modalities": {
+            "examen_general": 12,
+            "ingreso_directo_cepre": 6,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 22,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 1,
+            "deportista_calificado_alto_nivel": 2,
+            "t2": 5,
+            "t1_mas_t2": 27
+          },
+          "supernumerary": {
+            "traslado_externo": 1,
+            "traslado_universidades_no_licenciadas": 0,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 2,
+            "convenio_diplomatico": 1,
+            "cvf_total": 33
+          }
+        },
+        {
+          "code": "M6",
+          "faculty": "FIM",
+          "name": "INGENIERÍA MECATRÓNICA",
+          "modalities": {
+            "examen_general": 24,
+            "ingreso_directo_cepre": 12,
+            "primeros_puestos": 4,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 42,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 5,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 8,
+            "t1_mas_t2": 50
+          },
+          "supernumerary": {
+            "traslado_externo": 2,
+            "traslado_universidades_no_licenciadas": 0,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 2,
+            "cepre_uni_juliaca": 2,
+            "convenio_diplomatico": 1,
+            "cvf_total": 58
+          }
+        },
+        {
+          "code": "M7",
+          "faculty": "FIM",
+          "name": "INGENIERÍA AEROESPACIAL",
+          "modalities": {
+            "examen_general": 17,
+            "ingreso_directo_cepre": 10,
+            "primeros_puestos": 1,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 30,
+            "personas_con_discapacidad": 0,
+            "plan_integral_reparaciones": 1,
+            "deportista_calificado_alto_nivel": 0,
+            "t2": 1,
+            "t1_mas_t2": 31
+          },
+          "supernumerary": {
+            "traslado_externo": 0,
+            "traslado_universidades_no_licenciadas": 0,
+            "titulado_graduado_uni": 0,
+            "titulado_graduado_otra_universidad": 0,
+            "cepre_uni_juliaca": 0,
+            "convenio_diplomatico": 0,
+            "cvf_total": 31
+          }
+        },
+        {
+          "code": "P3",
+          "faculty": "FIP",
+          "name": "INGENIERÍA DE PETRÓLEO Y GAS NATURAL",
+          "modalities": {
+            "examen_general": 8,
+            "ingreso_directo_cepre": 7,
+            "primeros_puestos": 1,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 18,
+            "personas_con_discapacidad": 1,
+            "plan_integral_reparaciones": 1,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 3,
+            "t1_mas_t2": 21
+          },
+          "supernumerary": {
+            "traslado_externo": 0,
+            "traslado_universidades_no_licenciadas": 0,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 0,
+            "cepre_uni_juliaca": 0,
+            "convenio_diplomatico": 0,
+            "cvf_total": 22
+          }
+        },
+        {
+          "code": "P2",
+          "faculty": "FIP",
+          "name": "INGENIERÍA PETROQUÍMICA",
+          "modalities": {
+            "examen_general": 8,
+            "ingreso_directo_cepre": 7,
+            "primeros_puestos": 1,
+            "convenio_andres_bello": 1,
+            "diploma_bachillerato_internacional": 1,
+            "t1": 18,
+            "personas_con_discapacidad": 1,
+            "plan_integral_reparaciones": 1,
+            "deportista_calificado_alto_nivel": 1,
+            "t2": 3,
+            "t1_mas_t2": 21
+          },
+          "supernumerary": {
+            "traslado_externo": 0,
+            "traslado_universidades_no_licenciadas": 0,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 0,
+            "cepre_uni_juliaca": 0,
+            "convenio_diplomatico": 0,
+            "cvf_total": 22
+          }
+        },
+        {
+          "code": "Q1",
+          "faculty": "FIQT",
+          "name": "INGENIERÍA QUÍMICA",
+          "modalities": {
+            "examen_general": 43,
+            "ingreso_directo_cepre": 30,
+            "primeros_puestos": 4,
+            "convenio_andres_bello": 4,
+            "diploma_bachillerato_internacional": 4,
+            "t1": 85,
+            "personas_con_discapacidad": 5,
+            "plan_integral_reparaciones": 5,
+            "deportista_calificado_alto_nivel": 5,
+            "t2": 15,
+            "t1_mas_t2": 100
+          },
+          "supernumerary": {
+            "traslado_externo": 1,
+            "traslado_universidades_no_licenciadas": 3,
+            "titulado_graduado_uni": 3,
+            "titulado_graduado_otra_universidad": 4,
+            "cepre_uni_juliaca": 5,
+            "convenio_diplomatico": 1,
+            "cvf_total": 117
+          }
+        },
+        {
+          "code": "Q2",
+          "faculty": "FIQT",
+          "name": "INGENIERÍA TEXTIL",
+          "modalities": {
+            "examen_general": 19,
+            "ingreso_directo_cepre": 13,
+            "primeros_puestos": 2,
+            "convenio_andres_bello": 2,
+            "diploma_bachillerato_internacional": 2,
+            "t1": 38,
+            "personas_con_discapacidad": 2,
+            "plan_integral_reparaciones": 2,
+            "deportista_calificado_alto_nivel": 2,
+            "t2": 6,
+            "t1_mas_t2": 44
+          },
+          "supernumerary": {
+            "traslado_externo": 2,
+            "traslado_universidades_no_licenciadas": 1,
+            "titulado_graduado_uni": 1,
+            "titulado_graduado_otra_universidad": 1,
+            "cepre_uni_juliaca": 1,
+            "convenio_diplomatico": 2,
+            "cvf_total": 52
+          }
+        }
+      ]
+    }
+  }
+}
