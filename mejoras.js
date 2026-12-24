@@ -344,6 +344,71 @@ function drawTargets(){
   host.innerHTML=html;
 }
 
+function percentileScores(items, getter, lowerIsBetter){
+  var valid=items.filter(function(x){return Number.isFinite(getter(x));});
+  var vals=valid.map(function(x){return getter(x);}).sort(function(a,b){return a-b;});
+  valid.forEach(function(x){
+    var v=getter(x),less=vals.filter(function(z){return lowerIsBetter?z>=v:z<=v;}).length;
+    x._parts=x._parts||{};x._parts[getter.key]=vals.length<=1?50:Math.round(100*(less-1)/(vals.length-1));
+  });
+}
+function medianOf(a){
+  if(!a.length)return null;
+  var s=a.slice().sort(function(x,y){return x-y;}),m=Math.floor(s.length/2);
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;
+}
+function incomeCandidates(){
+  var windowValue=el("m-income-window").value,includeVac=el("m-income-vac").value==="yes";
+  var careers=Object.keys(rows).map(function(n){
+    var vals=exams.filter(function(ex){return rows[n].min[ex]!=null;}).map(function(ex){return {exam:ex,value:Number(rows[n].min[ex])};});
+    if(windowValue!=="all")vals=vals.slice(-Number(windowValue));
+    var scores=vals.map(function(x){return x.value;}),med=medianOf(scores);
+    var deviations=med==null?[]:scores.map(function(x){return Math.abs(x-med);});
+    var mad=medianOf(deviations);
+    var vacancies=rows[n].vac["2026-2"];
+    return {name:n,values:vals,median:med,mad:mad,n:vals.length,vacancies:vacancies,architecture:special(n)};
+  }).filter(function(x){return x.median!=null&&x.n>=Math.min(3,windowValue==="all"?3:Number(windowValue));});
+  var comparable=careers.filter(function(x){return !x.architecture;});
+  percentileScores(comparable,Object.assign(function(x){return x.median;},{key:"scoreMin"}),true);
+  percentileScores(comparable,Object.assign(function(x){return x.mad==null?null:x.mad;},{key:"scoreStability"}),true);
+  if(includeVac)percentileScores(comparable,Object.assign(function(x){return x.vacancies==null?null:x.vacancies;},{key:"scoreVac"}),false);
+  comparable.forEach(function(x){
+    var parts=x._parts||{},weights=includeVac&&x.vacancies!=null?{scoreMin:.6,scoreStability:.2,scoreVac:.2}:{scoreMin:.75,scoreStability:.25};
+    var total=0,weight=0;
+    Object.keys(weights).forEach(function(k){if(parts[k]!=null){total+=parts[k]*weights[k];weight+=weights[k];}});
+    x.score=weight?Math.round(total/weight):null;
+  });
+  comparable.sort(function(a,b){return (b.score||0)-(a.score||0)||(a.median-b.median)||(a.name.localeCompare(b.name,"es"));});
+  var arch=careers.filter(function(x){return x.architecture;});
+  return {ranked:comparable,architecture:arch,includeVac:includeVac};
+}
+function drawIncome(){
+  var host=el("m-income-rows");if(!host)return;
+  var data=incomeCandidates();
+  var top=data.ranked.slice(0,10);
+  host.innerHTML=top.map(function(x,i){
+    var vac=x.vacancies==null?"No disponible":String(x.vacancies);
+    var stability=x.mad==null?"Sin datos suficientes":("MAD "+Math.round(x.mad)+" pts");
+    return '<tr'+(i===0?' class="primero"':'')+'><td class="rank">'+(i+1)+'</td><td>'+esc(title(x.name))+'</td><td class="num">'+(x.score==null?"—":x.score+"/100")+'</td><td class="num">'+Math.round(x.median)+'</td><td class="num">'+esc(vac)+'</td><td>'+esc(stability)+'</td></tr>';
+  }).join("")||'<tr><td colspan="6">No hay suficientes datos históricos para ordenar carreras.</td></tr>';
+  var first=data.ranked[0];
+  var win=el("m-income-window").value==="all"?"todos los procesos disponibles":"los últimos "+el("m-income-window").value+" procesos con dato";
+  el("m-income-summary").innerHTML=first
+    ?'<p><b>Mejor resultado comparativo actual:</b> '+esc(title(first.name))+' <span class="m-income-score">'+first.score+'/100</span></p><p class="m-note">Ordenado con '+esc(win)+'. Mediana histórica: '+Math.round(first.median)+' puntos; variación mediana absoluta: '+(first.mad==null?"no disponible":Math.round(first.mad)+" puntos")+'; vacantes oficiales 2026-2: '+(first.vacancies==null?"no disponibles":first.vacancies)+'. Esto no equivale a una probabilidad de ingreso.</p>'
+    :'<p>No hay datos comparables suficientes para recomendar una carrera.</p>';
+  if(data.architecture.length){
+    el("m-income-summary").innerHTML+='<p class="m-note"><b>Arquitectura:</b> se excluye del ranking principal porque usa una escala de puntaje distinta. No se compara directamente con las demás carreras.</p>';
+  }
+}
+function printIncomeReport(){
+  var data=incomeCandidates(),top=data.ranked.slice(0,15);
+  var rowsHtml=top.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(title(x.name))+'</td><td>'+(x.score==null?"—":x.score+"/100")+'</td><td>'+Math.round(x.median)+'</td><td>'+(x.vacancies==null?"No disponible":x.vacancies)+'</td><td>'+(x.mad==null?"No disponible":Math.round(x.mad)+" pts")+'</td><td>'+x.n+'</td></tr>';}).join("");
+  var w=window.open("","_blank");
+  if(!w){alert("Permite ventanas emergentes para imprimir o guardar Tu Ingreso como PDF.");return;}
+  w.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Tu Ingreso · UNI</title><style>@page{size:A4 portrait;margin:14mm}*{box-sizing:border-box}body{font:11px/1.45 Arial,sans-serif;color:#172333;margin:0}h1{font-size:23px;margin:0 0 4px;color:#14365c}h2{font-size:15px;color:#14365c;margin:18px 0 7px}.sub{color:#5b6674;margin:0 0 12px}.summary{border-left:4px solid #7d1c35;background:#f5f7fa;padding:10px 12px;margin:12px 0}.summary p{margin:4px 0}table{width:100%;border-collapse:collapse;font-size:10px;margin-top:10px}th,td{border:1px solid #d5dce5;padding:6px;text-align:left}th{background:#edf2f7}tr{break-inside:avoid}.note{font-size:9px;color:#5b6674;margin-top:14px;border-top:1px solid #d5dce5;padding-top:8px}.toolbar{padding:8px;background:#edf2f7;margin-bottom:12px;border-radius:6px}.toolbar button{background:#14365c;color:white;border:0;border-radius:5px;padding:7px 12px;font-weight:bold}@media print{.toolbar{display:none}thead{display:table-header-group}tr{break-inside:avoid}a{color:inherit;text-decoration:none}}</style></head><body><div class="toolbar">Usa el botón para imprimir o elige “Guardar como PDF”. <button onclick="window.print()">Imprimir / guardar PDF</button></div><h1>Tu Ingreso · UNI</h1><p class="sub">Ranking comparativo sin afinidad personal · Generado '+new Date().toLocaleDateString("es-PE")+'</p><div class="summary"><b>Primera recomendación:</b> '+(data.ranked[0]?esc(title(data.ranked[0].name))+" · índice "+data.ranked[0].score+"/100":"No hay datos suficientes")+'<p>El índice no es una probabilidad de ingreso. Compara la mediana de puntajes mínimos históricos, estabilidad y vacantes oficiales verificadas cuando están disponibles.</p></div><h2>Top 15 por accesibilidad histórica comparativa</h2><table><thead><tr><th>#</th><th>Carrera</th><th>Índice</th><th>Mediana mínimo</th><th>Vacantes oficiales</th><th>Variación (MAD)</th><th>Procesos</th></tr></thead><tbody>'+rowsHtml+'</tbody></table><h2>Metodología y límites</h2><p>El índice prioriza menor mediana de puntaje mínimo y menor variación histórica; si se activa el componente de vacantes, solo utiliza vacantes oficiales del Examen General para 2026-2. Si no hay dato de vacantes, no se imputa cero y se recalculan los pesos con los componentes disponibles.</p><p>Los datos históricos de 2022-1 a 2026-1 pueden combinar modalidades; 2026-2 corresponde al Ordinario. Por ello, la serie no es completamente homogénea y el ranking es orientativo, no una garantía.</p><p>Vacantes oficiales: <a href="https://admision.uni.edu.pe/wp-content/uploads/2026/06/CUADRO-VACANTES-2026-2.pdf">Cuadro UNI 2026-2</a>. Puntajes: <a href="https://puntajes.admision.uni.edu.pe/">Dirección de Admisión UNI</a>. Proyecto independiente, sin afiliación con la UNI.</p><script>window.onload=function(){setTimeout(function(){window.print()},350)};<\/script></body></html>');
+  w.document.close();
+}
+
 function drawDetail(){
   renderLegend();
   var minChart=svgChart("min","Evolución de puntaje mínimo por carrera");
@@ -488,11 +553,13 @@ function report(){
   var targetsHtml=el("m-targets").innerHTML;
   var secondHtml=el("m-second").innerHTML;
   var thirdHtml=el("m-third").innerHTML;
+  var incomeData=incomeCandidates();
+  var incomeHtml=incomeData.ranked.slice(0,10).map(function(x,i){return "<tr><td>"+(i+1)+"</td><td>"+esc(title(x.name))+"</td><td>"+(x.score==null?"—":x.score+"/100")+"</td><td>"+Math.round(x.median)+"</td><td>"+(x.vacancies==null?"No disponible":x.vacancies)+"</td><td>"+(x.mad==null?"—":Math.round(x.mad))+"</td></tr>";}).join("");
   var minHtml=minSvg?minSvg.outerHTML:"<p>No hay puntajes comparables disponibles.</p>";
   var ingHtml=ingSvg?ingSvg.outerHTML:"<p>No hay datos de ingresantes disponibles.</p>";
   var vacHtml=el("m-chart-vac").innerHTML||"<p>No hay vacantes verificadas para este proceso.</p>";
   var page='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informe UNI - '+esc(title(base))+'</title><style>'+
-    '@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font:12px/1.45 Arial,sans-serif;color:#172333;margin:0;background:#fff}h1{font-size:25px;margin:0;color:#14365c}h2{font-size:16px;margin:18px 0 8px;color:#14365c}h3{font-size:14px;margin:10px 0 6px}.muted{color:#59697b}.head{border-bottom:3px solid #7d1c35;padding-bottom:12px}.kpis{display:flex;gap:10px;margin:14px 0}.kpi{border:1px solid #d9e0e8;border-radius:8px;padding:9px 12px;min-width:145px}.kpi b{display:block;font-size:18px}.method{border:1px solid #d9e0e8;border-left:4px solid #7d1c35;border-radius:6px;padding:9px 12px;margin:12px 0;background:#f8fafc;break-inside:avoid}.method h2{margin:0 0 5px}.method p{margin:4px 0}.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chart{border:1px solid #d9e0e8;border-radius:8px;padding:10px;break-inside:avoid;overflow:hidden}.chart svg{width:100%;height:auto;max-height:180mm}.chart svg text{font-size:12px;fill:#5d6875}.chart svg .m-grid{stroke:#dce3eb;stroke-width:1}.m-legend{display:flex;flex-wrap:wrap;gap:7px 13px;margin:5px 0 10px}.m-legend-item{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#465466}.m-legend-item i{display:inline-block;width:9px;height:9px;border-radius:50%}.m-vac-row{margin:8px 0}.m-vac-head{display:flex;justify-content:space-between;gap:10px;font-size:11px;margin-bottom:4px}.m-vac-track{height:10px;background:#e6eaf0;border-radius:20px;overflow:hidden}.m-vac-track span{display:block;height:100%;border-radius:20px}.m-target-summary{font-size:12px}.m-target-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.m-target-row{border:1px solid #d9e0e8;border-radius:7px;padding:8px}.m-target-head{display:flex;justify-content:space-between;gap:8px;font-size:10px}.m-target-track{height:9px;background:#e6eaf0;border-radius:20px;overflow:hidden;margin:7px 0}.m-target-track span{display:block;height:100%;background:#2a78d6;border-radius:20px}.m-table-scroll{overflow:visible}.m-forecast-table{min-width:0;font-size:9px}.m-rec-list{display:grid;gap:7px}.m-rec-card{border:1px solid #d9e0e8;border-radius:7px;padding:8px;margin:6px 0}.m-rec-head{display:flex;justify-content:space-between;gap:10px;font-size:11px}.m-rec-head strong{color:#245fa4}.m-rec-card p,.m-rec-card small{font-size:10px;color:#536273}table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:11px}th,td{border:1px solid #cbd3dc;padding:6px;text-align:left}th{background:#edf2f7}tr{break-inside:avoid}.note{font-size:10px;color:#536273;border-top:1px solid #d9e0e8;padding-top:8px}.toolbar{margin:0 0 14px;padding:10px;background:#eef3f8;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}.toolbar button{border:0;border-radius:7px;background:#14365c;color:#fff;padding:9px 14px;font-weight:700}@media print{.toolbar{display:none}.chart,.kpi,tr,.method{break-inside:avoid}h2,h3{break-after:avoid}table{page-break-inside:auto}thead{display:table-header-group}a{color:inherit;text-decoration:none}}'+
+    '@page{size:A4 portrait;margin:13mm}*{box-sizing:border-box}body{font:12px/1.45 Arial,sans-serif;color:#172333;margin:0;background:#fff}h1{font-size:25px;margin:0;color:#14365c}h2{font-size:16px;margin:16px 0 7px;color:#14365c;break-after:avoid}h3{font-size:14px;margin:10px 0 6px}.muted{color:#59697b}.head{border-bottom:3px solid #7d1c35;padding-bottom:12px}.kpis{display:flex;gap:10px;margin:14px 0}.kpi{border:1px solid #d9e0e8;border-radius:8px;padding:9px 12px;min-width:145px}.kpi b{display:block;font-size:18px}.method{border:1px solid #d9e0e8;border-left:4px solid #7d1c35;border-radius:6px;padding:9px 12px;margin:12px 0;background:#f8fafc;break-inside:avoid}.method h2{margin:0 0 5px}.method p{margin:4px 0}.chart-grid{display:grid;grid-template-columns:1fr;gap:12px}.chart{border:1px solid #d9e0e8;border-radius:8px;padding:10px;break-inside:avoid;overflow:hidden}.chart svg{width:100%;height:auto;max-height:105mm}.chart svg text{font-size:12px;fill:#5d6875}.chart svg .m-grid{stroke:#dce3eb;stroke-width:1}.m-legend{display:flex;flex-wrap:wrap;gap:7px 13px;margin:5px 0 10px}.m-legend-item{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#465466}.m-legend-item i{display:inline-block;width:9px;height:9px;border-radius:50%}.m-vac-row{margin:8px 0}.m-vac-head{display:flex;justify-content:space-between;gap:10px;font-size:11px;margin-bottom:4px}.m-vac-track{height:10px;background:#e6eaf0;border-radius:20px;overflow:hidden}.m-vac-track span{display:block;height:100%;border-radius:20px}.m-target-summary{font-size:12px}.m-target-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.m-target-row{border:1px solid #d9e0e8;border-radius:7px;padding:8px}.m-target-head{display:flex;justify-content:space-between;gap:8px;font-size:10px}.m-target-track{height:9px;background:#e6eaf0;border-radius:20px;overflow:hidden;margin:7px 0}.m-target-track span{display:block;height:100%;background:#2a78d6;border-radius:20px}.m-table-scroll{overflow:visible}.m-forecast-table{min-width:0;font-size:9px}.m-rec-list{display:grid;gap:7px}.m-rec-card{border:1px solid #d9e0e8;border-radius:7px;padding:8px;margin:6px 0}.m-rec-head{display:flex;justify-content:space-between;gap:10px;font-size:11px}.m-rec-head strong{color:#245fa4}.m-rec-card p,.m-rec-card small{font-size:10px;color:#536273}table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:11px}th,td{border:1px solid #cbd3dc;padding:6px;text-align:left}th{background:#edf2f7}tr{break-inside:avoid}thead{display:table-header-group}.chart-grid,.chart,.method,.kpi{break-inside:avoid}.note{font-size:10px;color:#536273;border-top:1px solid #d9e0e8;padding-top:8px}.toolbar{margin:0 0 14px;padding:10px;background:#eef3f8;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}.toolbar button{border:0;border-radius:7px;background:#14365c;color:#fff;padding:9px 14px;font-weight:700}@media print{.toolbar{display:none}.chart,.kpi,tr,.method{break-inside:avoid}h2,h3{break-after:avoid}table{page-break-inside:auto}thead{display:table-header-group}a{color:inherit;text-decoration:none}}'+
     '</style></head><body><div class="toolbar"><span>Para guardar el informe, selecciona <b>Guardar como PDF</b> en el destino de impresión.</span><button onclick="window.print()">Guardar como PDF</button></div>'+
     '<header class="head"><h1>Mi ruta UNI · Informe comparativo</h1><div class="muted">Carrera principal: <b>'+esc(title(base))+'</b> · Proceso seleccionado: <b>'+esc(ex)+'</b> · Generado: '+new Date().toLocaleDateString("es-PE")+'</div></header>'+
     '<div class="kpis"><div class="kpi"><span class="muted">Carreras comparadas</span><b>'+names.length+'</b></div><div class="kpi"><span class="muted">Procesos históricos</span><b>'+exams.length+'</b></div><div class="kpi"><span class="muted">Vacantes oficiales disponibles</span><b>'+Object.keys(rows).filter(function(n){return rows[n].vac[ex]!=null;}).length+'</b></div></div>'+
@@ -500,7 +567,7 @@ function report(){
     '<h2>Resumen del proceso seleccionado</h2><table><tr><th>Carrera</th><th>Facultad</th><th>Puntaje mínimo</th><th>Ingresantes</th><th>Vacantes Examen General</th><th>Comparación</th></tr>'+table+'</table>'+
     '<div class="chart-grid"><section class="chart"><h2>Evolución del puntaje mínimo</h2><div class="m-legend">'+legendHtml+'</div>'+minHtml+'</section><section class="chart"><h2>Ingresantes por proceso</h2><div class="m-legend">'+legendHtml+'</div>'+ingHtml+'</section></div>'+
     '<section class="chart" style="margin-top:14px"><h2>Vacantes del Examen General</h2>'+vacHtml+'</section><section class="chart" style="margin-top:14px"><h2>Proyección del siguiente proceso comparable</h2><p>'+esc(el("m-forecast-note").textContent)+'</p>'+forecastHtml+'</section><section class="chart" style="margin-top:14px"><h2>Objetivo personalizado por prueba</h2>'+targetsHtml+'</section>'+
-    '<section class="chart" style="margin-top:14px"><h2>Segunda prioridad formal</h2>'+secondHtml+'</section><section class="chart" style="margin-top:14px"><h2>Plan C · alternativa académica</h2>'+thirdHtml+'</section>'+
+    '<section class="chart" style="margin-top:14px"><h2>Tu Ingreso · ranking sin afinidad personal</h2><p>Índice comparativo, no probabilidad real de ingreso. Ordenado por mediana de mínimos históricos, estabilidad y vacantes oficiales verificadas cuando existen.</p><table><thead><tr><th>#</th><th>Carrera</th><th>Índice</th><th>Mediana mínimo</th><th>Vacantes oficiales</th><th>MAD</th></tr></thead><tbody>'+incomeHtml+'</tbody></table><p>Los puntajes históricos pueden mezclar modalidades; Arquitectura se excluye por usar otra escala.</p></section><section class="chart" style="margin-top:14px"><h2>Segunda prioridad formal</h2>'+secondHtml+'</section><section class="chart" style="margin-top:14px"><h2>Plan C · alternativa académica</h2>'+thirdHtml+'</section>'+
     '<p class="note">'+esc(NOTE)+'<br>Vacantes 2026-2: <a href="https://admision.uni.edu.pe/wp-content/uploads/2026/06/CUADRO-VACANTES-2026-2.pdf">Cuadro oficial de Vacantes UNI 2026-2</a>. Las vacantes de otros procesos no se muestran porque no se ha incorporado un cuadro oficial verificable.<br>Reglamento de Admisión (art. 43): <a href="https://cdnuni.uni.edu.pe/dn/laravel/storage/app/archivos_dn/R.R.%20N%C2%B01993-2025-UNI-DN.pdf">documento oficial</a>. El Plan C no es una tercera prioridad formal.<br>Proyecto independiente, sin afiliación con la UNI.</p>'+
     '<script>window.onload=function(){setTimeout(function(){try{window.focus();window.print();}catch(e){}},500)};<\/script></body></html>';
   var win=window.open("","_blank");
@@ -519,9 +586,12 @@ function init(){
   el("m-base").addEventListener("change",function(){
     base=this.value;
     picks=picks.filter(function(n){return n!==base;});
-    drawPickOptions();drawList();drawDetail();
+    drawPickOptions();drawList();drawDetail();drawIncome();
   });
   el("m-exam").addEventListener("change",function(){drawList();drawDetail();});
+  el("m-income-window").addEventListener("change",drawIncome);
+  el("m-income-vac").addEventListener("change",drawIncome);
+  el("m-income-report").addEventListener("click",printIncomeReport);
   el("m-filter").addEventListener("input",drawPickOptions);
   el("m-interest").addEventListener("change",drawAlternatives);
   el("m-csv").addEventListener("click",csv);
