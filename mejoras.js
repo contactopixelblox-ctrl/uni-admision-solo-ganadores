@@ -357,17 +357,90 @@ function drawDetail(){
   vacancyBars(el("m-exam").value);
   drawForecast();
   drawTargets();
-  el("m-second").innerHTML=second();
+  drawAlternatives();
 }
-function second(){
-  var f=facultad(base);
-  var list=Object.keys(rows).filter(function(n){return n!==base&&facultad(n)===f;});
-  if(!list.length)return "<p>No hay otra carrera de "+esc(f)+" en los datos.</p>";
-  return "<p>La segunda opción formal debe respetar el reglamento y pertenecer a la misma facultad ("+esc(f)+"). Carreras de la facultad disponibles en este conjunto de datos:</p><ul>"+list.map(function(n){
-    var v=rows[n].min["2026-2"],vac=rows[n].vac["2026-2"];
-    return "<li>"+esc(title(n))+(v==null?"":" — mínimo 2026-2: "+v)+(vac==null?"":" · "+vac+" vacantes de Examen General")+"</li>";
-  }).join("")+"</ul>";
+var INTERESTS={
+  computacion:["programacion","algoritmos","software","computacion","ia","datos","redes"],
+  ambiente:["ambiente","sostenibilidad","territorio","agua","quimica"],
+  ciencias:["matematica","ciencias","modelado","investigacion","analisis"],
+  ingenieria:["tecnologia","diseno","hardware","mecanica","electronica","infraestructura"],
+  gestion:["industria","gestion","economia","optimizacion","datos"]
+};
+var CAREER_TAGS={
+  "ARQUITECTURA":["diseno","construccion","territorio"],"URBANISMO":["territorio","diseno","ciudad","sostenibilidad"],
+  "FISICA":["ciencias","matematica","modelado","investigacion"],"MATEMATICA":["matematica","algoritmos","datos","ciencias"],
+  "QUIMICA":["quimica","ciencias","materiales","laboratorio"],"INGENIERIA FISICA":["fisica","matematica","modelado","tecnologia"],
+  "CIENCIA DE LA COMPUTACION":["computacion","programacion","algoritmos","software","datos"],
+  "INGENIERIA SANITARIA":["agua","ambiente","salud","infraestructura"],
+  "INGENIERIA DE HIGIENE Y SEGURIDAD INDUSTRIAL":["seguridad","salud","industria","gestion"],
+  "INGENIERIA AMBIENTAL":["ambiente","sostenibilidad","territorio","quimica"],
+  "INGENIERIA CIVIL":["infraestructura","construccion","estructuras","territorio"],
+  "INGENIERIA ECONOMICA":["economia","gestion","datos","optimizacion"],
+  "INGENIERIA ESTADISTICA":["datos","matematica","analisis","algoritmos"],
+  "INGENIERIA ELECTRICA":["energia","hardware","electronica","tecnologia"],
+  "INGENIERIA ELECTRONICA":["hardware","electronica","programacion","tecnologia"],
+  "INGENIERIA DE TELECOMUNICACIONES":["redes","telecom","hardware","tecnologia"],
+  "INGENIERIA DE CIBERSEGURIDAD":["seguridad","redes","computacion","software"],
+  "INGENIERIA BIOMEDICA":["salud","hardware","electronica","tecnologia"],
+  "INGENIERIA GEOLOGICA":["territorio","recursos","ciencias","ambiente"],
+  "INGENIERIA METALURGICA":["materiales","quimica","industria","recursos"],
+  "INGENIERIA DE MINAS":["recursos","territorio","industria","geologia"],
+  "INGENIERIA INDUSTRIAL":["industria","gestion","optimizacion","datos"],
+  "INGENIERIA DE SISTEMAS":["sistemas","software","gestion","computacion"],
+  "INGENIERIA DE SOFTWARE":["software","programacion","algoritmos","computacion"],
+  "INGENIERIA DE INTELIGENCIA ARTIFICIAL":["ia","algoritmos","programacion","matematica","datos"],
+  "INGENIERIA MECANICA":["mecanica","diseno","maquinas","industria"],
+  "INGENIERIA MECANICA ELECTRICA":["mecanica","energia","electrica","hardware"],
+  "INGENIERIA NAVAL":["mecanica","diseno","maritimo","infraestructura"],
+  "INGENIERIA MECATRONICA":["mecanica","hardware","electronica","programacion"],
+  "INGENIERIA AEROESPACIAL":["aeroespacial","mecanica","fisica","matematica"],
+  "INGENIERIA DE PETROLEO Y GAS NATURAL":["energia","recursos","quimica","industria"],
+  "INGENIERIA PETROQUIMICA":["quimica","materiales","industria","energia"],
+  "INGENIERIA QUIMICA":["quimica","materiales","industria","ciencias"],
+  "INGENIERIA TEXTIL":["materiales","diseno","industria","quimica"]
+};
+function tagsFor(n){return CAREER_TAGS[norm(n)]||[];}
+function interestTags(){
+  var key=el("m-interest").value;
+  return key==="auto"?tagsFor(base):(INTERESTS[key]||[]);
 }
+function affinityFor(n){
+  var wanted=interestTags(),candidate=tagsFor(n);
+  if(!wanted.length||!candidate.length)return 0;
+  var hits=wanted.filter(function(t){return candidate.indexOf(t)>=0;}).length;
+  return Math.round(100*hits/wanted.length);
+}
+function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
+function recommendationFor(n,ex){
+  var affinity=affinityFor(n),baseMin=rows[base].min[ex],candidateMin=rows[n].min[ex],feasibility=50;
+  if(baseMin!=null&&candidateMin!=null&&special(base)===special(n)){
+    feasibility=clamp(50+(baseMin-candidateMin)*0.25,0,100);
+  }
+  var vacancies=rows[n].vac["2026-2"],vacancyScore=50;
+  if(vacancies!=null)vacancyScore=clamp(25+vacancies*1.5,0,100);
+  return {score:Math.round(affinity*0.55+feasibility*0.30+vacancyScore*0.15),affinity:affinity,feasibility:Math.round(feasibility),vacancies:vacancies,min:candidateMin,baseMin:baseMin};
+}
+function recommendationCards(candidates,ex){
+  if(!candidates.length)return "<p>No hay alternativas comparables con datos suficientes en "+esc(ex)+".</p>";
+  return '<div class="m-rec-list">'+candidates.slice(0,3).map(function(n,i){
+    var r=recommendationFor(n,ex),reasons=["Afinidad temática "+r.affinity+"/100","Compatibilidad estadística "+r.feasibility+"/100"];
+    if(r.vacancies!=null)reasons.push(r.vacancies+" vacantes oficiales de Examen General en 2026-2");
+    else reasons.push("vacantes no disponibles para el proceso seleccionado");
+    var diff=r.min!=null&&r.baseMin!=null?(r.min-r.baseMin>0?"+":"")+(r.min-r.baseMin)+" pts frente a la carrera principal":"mínimo no disponible";
+    return '<article class="m-rec-card"><div class="m-rec-head"><b>'+(i+1)+'. '+esc(title(n))+'</b><strong>Índice '+r.score+'/100</strong></div><p>'+esc(reasons.join(" · "))+'</p><small>Mínimo '+esc(ex)+': '+(r.min==null?"—":Math.round(r.min)+" pts")+" · Diferencia: "+esc(diff)+'</small></article>';
+  }).join("")+'</div>';
+}
+function drawAlternatives(){
+  var ex=el("m-exam").value,faculty=facultad(base);
+  var all=Object.keys(rows).filter(function(n){return n!==base&&rows[n].min[ex]!=null&&special(n)===special(base);});
+  var formal=all.filter(function(n){return facultad(n)===faculty;});
+  var other=all.filter(function(n){return facultad(n)!==faculty;});
+  formal.sort(function(a,b){return recommendationFor(b,ex).score-recommendationFor(a,ex).score;});
+  other.sort(function(a,b){return recommendationFor(b,ex).score-recommendationFor(a,ex).score;});
+  el("m-second").innerHTML='<p class="m-note">Solo se muestran carreras de '+esc(faculty)+', porque el artículo 43 del Reglamento limita las prioridades a especialidades de una misma facultad.</p>'+recommendationCards(formal,ex);
+  el("m-third").innerHTML='<p class="m-note">Alternativas académicas para explorar fuera de '+esc(faculty)+'. No representan una tercera prioridad de inscripción.</p>'+recommendationCards(other,ex);
+}
+
 function save(name,text,type){
   var a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;
@@ -412,6 +485,8 @@ function report(){
   var legendHtml=el("m-legend").innerHTML;
   var forecastHtml=el("m-forecast").innerHTML;
   var targetsHtml=el("m-targets").innerHTML;
+  var secondHtml=el("m-second").innerHTML;
+  var thirdHtml=el("m-third").innerHTML;
   var minHtml=minSvg?minSvg.outerHTML:"<p>No hay puntajes comparables disponibles.</p>";
   var ingHtml=ingSvg?ingSvg.outerHTML:"<p>No hay datos de ingresantes disponibles.</p>";
   var vacHtml=el("m-chart-vac").innerHTML||"<p>No hay vacantes verificadas para este proceso.</p>";
@@ -423,6 +498,7 @@ function report(){
     '<h2>Resumen del proceso seleccionado</h2><table><tr><th>Carrera</th><th>Facultad</th><th>Puntaje mínimo</th><th>Ingresantes</th><th>Vacantes Examen General</th><th>Comparación</th></tr>'+table+'</table>'+
     '<div class="chart-grid"><section class="chart"><h2>Evolución del puntaje mínimo</h2><div class="m-legend">'+legendHtml+'</div>'+minHtml+'</section><section class="chart"><h2>Ingresantes por proceso</h2><div class="m-legend">'+legendHtml+'</div>'+ingHtml+'</section></div>'+
     '<section class="chart" style="margin-top:14px"><h2>Vacantes del Examen General</h2>'+vacHtml+'</section><section class="chart" style="margin-top:14px"><h2>Proyección del siguiente proceso comparable</h2><p>'+esc(el("m-forecast-note").textContent)+'</p>'+forecastHtml+'</section><section class="chart" style="margin-top:14px"><h2>Objetivo personalizado por prueba</h2>'+targetsHtml+'</section>'+
+    '<section class="chart" style="margin-top:14px"><h2>Segunda prioridad formal</h2>'+secondHtml+'</section><section class="chart" style="margin-top:14px"><h2>Plan C · alternativa académica</h2>'+thirdHtml+'</section>'+
     '<p class="note">'+esc(NOTE)+'<br>Vacantes 2026-2: <a href="https://admision.uni.edu.pe/wp-content/uploads/2026/06/CUADRO-VACANTES-2026-2.pdf">Cuadro oficial de Vacantes UNI 2026-2</a>. Las vacantes de otros procesos no se muestran porque no se ha incorporado un cuadro oficial verificable.<br>Proyecto independiente, sin afiliación con la UNI.</p>'+
     '<script>window.onload=function(){setTimeout(function(){try{window.focus();window.print();}catch(e){}},500)};<\/script></body></html>';
   var win=window.open("","_blank");
@@ -445,6 +521,7 @@ function init(){
   });
   el("m-exam").addEventListener("change",function(){drawList();drawDetail();});
   el("m-filter").addEventListener("input",drawPickOptions);
+  el("m-interest").addEventListener("change",drawAlternatives);
   el("m-csv").addEventListener("click",csv);
   el("m-report").addEventListener("click",report);
   ["m-score-aa","m-score-math","m-score-fq"].forEach(function(id){
