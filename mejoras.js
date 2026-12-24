@@ -261,7 +261,7 @@ function forecastFor(n){
   var tail=values.slice(-6);
   var diffs=[];
   for(var i=1;i<tail.length;i++)diffs.push(tail[i].value-tail[i-1].value);
-  var recent=diffs.slice(-4);
+  var recent=diffs.slice(-5);
   var delta=median(recent);
   var mad=median(recent.map(function(x){return Math.abs(x-delta);}));
   var margin=Math.max(25,1.4826*mad);
@@ -272,7 +272,7 @@ function forecastFor(n){
   return {
     insufficient:false,last:last,lastExam:values[values.length-1].exam,
     projected:projected,change:projected-last,lower:lower,upper:upper,
-    n:values.length,confidence:values.length>=8?"media":values.length>=5?"limitada":"baja"
+    n:values.length,coverage:values.length>=8?"alta":values.length>=5?"media":"limitada"
   };
 }
 function drawForecast(){
@@ -284,9 +284,9 @@ function drawForecast(){
     if(!f)return "<tr><td>"+esc(title(n))+"</td><td colspan=\"6\">No se proyecta: Arquitectura utiliza otra escala de puntaje.</td></tr>";
     if(f.insufficient)return "<tr><td>"+esc(title(n))+"</td><td colspan=\"6\">Datos insuficientes ("+f.n+" procesos con puntaje).</td></tr>";
     var delta=(f.change>0?"+":"")+Math.round(f.change);
-    return "<tr><td>"+esc(title(n))+"</td><td>"+Math.round(f.last).toLocaleString("es-PE")+"</td><td><b>"+Math.round(f.projected).toLocaleString("es-PE")+"</b></td><td>"+delta+"</td><td>"+Math.round(f.lower)+"–"+Math.round(f.upper)+"</td><td>"+f.n+"</td><td>"+f.confidence+"</td></tr>";
+    return "<tr><td>"+esc(title(n))+"</td><td>"+Math.round(f.last).toLocaleString("es-PE")+"</td><td><b>"+Math.round(f.projected).toLocaleString("es-PE")+"</b></td><td>"+delta+"</td><td>"+Math.round(f.lower)+"–"+Math.round(f.upper)+"</td><td>"+f.n+"</td><td>"+f.coverage+"</td></tr>";
   }).join("");
-  host.innerHTML='<div class="m-table-scroll"><table class="m-forecast-table"><thead><tr><th>Carrera</th><th>Último mínimo</th><th>Proyección</th><th>Variación</th><th>Rango orientativo</th><th>Procesos</th><th>Datos</th></tr></thead><tbody>'+body+'</tbody></table></div>';
+  host.innerHTML='<div class="m-table-scroll"><table class="m-forecast-table"><thead><tr><th>Carrera</th><th>Último mínimo</th><th>Proyección</th><th>Variación</th><th>Rango orientativo</th><th>Procesos</th><th>Cobertura</th></tr></thead><tbody>'+body+'</tbody></table></div>';
   note.textContent="Estimación exploratoria para el siguiente proceso comparable: mediana de los cambios recientes entre mínimos, usando hasta 6 procesos. El rango refleja la dispersión de esos cambios; no es un intervalo probabilístico ni predice futuras vacantes o demanda.";
 }
 function allocateTargets(scores,total){
@@ -453,7 +453,7 @@ function csv(){
     exams.map(function(x){return "Minimo "+x;}),
     exams.map(function(x){return "Ingresantes "+x;}),
     exams.map(function(x){return "Vacantes Examen General "+x;}),
-    ["Proyeccion siguiente proceso","Rango inferior proyeccion","Rango superior proyeccion","Procesos usados","Calidad de datos"]
+    ["Proyeccion siguiente proceso","Rango inferior proyeccion","Rango superior proyeccion","Procesos usados","Cobertura de datos"]
   );
   var body=Object.keys(rows).sort().map(function(n){
     var values=[title(n),facultad(n)]
@@ -466,7 +466,7 @@ function csv(){
       forecast&&!forecast.insufficient?Math.round(forecast.lower):null,
       forecast&&!forecast.insufficient?Math.round(forecast.upper):null,
       forecast&&!forecast.insufficient?forecast.n:null,
-      forecast&&!forecast.insufficient?forecast.confidence:null
+      forecast&&!forecast.insufficient?forecast.coverage:null
     );
     return values;
   });
