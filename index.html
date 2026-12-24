@@ -330,6 +330,7 @@ footer.page-foot p.ecosistema a{display:inline-block; margin:2px 0; font-weight:
     <div class="brand-sub">Cortes y opciones por carrera</div>
     <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema claro/oscuro">🌙</button>
     <nav id="side-nav">
+      <a class="nav-link" href="#tu-ingreso"><span class="dot" style="background:var(--guinda)"></span>Tu Ingreso</a>
       <a class="nav-link" href="#comparador"><span class="dot" style="background:var(--s1)"></span>Mi comparador</a>
       <a class="nav-link" href="#proceso"><span class="dot" style="background:var(--guinda)"></span>Proceso 2027-1</a>
       <a class="nav-link" href="#examen"><span class="dot" style="background:var(--s1)"></span>Examen 2026-2</a>
@@ -354,6 +355,7 @@ footer.page-foot p.ecosistema a{display:inline-block; margin:2px 0; font-weight:
   <main>
     <nav class="topnav" aria-label="Secciones">
       <button class="theme-toggle" id="theme-toggle-m" aria-label="Cambiar tema claro/oscuro">🌙</button>
+      <a href="#tu-ingreso"><span class="dot" style="background:var(--guinda)"></span>Tu Ingreso</a>
       <a href="#comparador"><span class="dot" style="background:var(--s1)"></span>Comparar</a>
       <a href="#proceso"><span class="dot" style="background:var(--guinda)"></span>2027-1</a>
       <a href="#examen"><span class="dot" style="background:var(--s1)"></span>Examen 2026-2</a>
@@ -376,6 +378,29 @@ footer.page-foot p.ecosistema a{display:inline-block; margin:2px 0; font-weight:
         <p class="sub">Elige tu carrera, mira cuáles piden más o menos puntaje y arma tu plan B.</p>
         <p class="updated" id="updated">Cargando datos…</p>
       </header>
+
+      <section id="tu-ingreso" class="tu-ingreso">
+        <span class="kicker"><span class="dot" style="background:var(--guinda)"></span>Decisión basada en datos</span>
+        <h2>Tu Ingreso</h2>
+        <p class="section-note">Encuentra las carreras que, según los mínimos históricos, su estabilidad y las vacantes oficiales disponibles, parecen comparativamente más accesibles. No se considera afinidad personal.</p>
+        <div class="nota" style="--nota-accent:var(--guinda);--nota-wash:var(--wash-guinda)">
+          <b>Importante:</b> esto no calcula una probabilidad real de ingreso. El ranking es comparativo y depende de los datos disponibles; los puntajes históricos de 2022-1 a 2026-1 mezclan modalidades, mientras que 2026-2 corresponde al Ordinario. Las vacantes solo se incorporan cuando existe un cuadro oficial verificado.
+        </div>
+        <div class="card">
+          <div class="m-income-controls">
+            <label>Procesos históricos considerados
+              <select id="m-income-window"><option value="3">Últimos 3 procesos con dato</option><option value="5" selected>Últimos 5 procesos con dato</option><option value="all">Todos los procesos con dato</option></select>
+            </label>
+            <label>Incluir vacantes oficiales en el índice
+              <select id="m-income-vac"><option value="yes" selected>Sí, si están verificadas</option><option value="no">No, solo puntajes y estabilidad</option></select>
+            </label>
+          </div>
+          <div id="m-income-summary" class="m-income-summary" aria-live="polite"></div>
+          <div class="tabla-scroll"><table class="tabla-top m-income-table"><thead><tr><th>Pos.</th><th>Carrera</th><th class="num">Índice</th><th class="num">Mediana mínimo</th><th class="num">Vacantes oficiales</th><th>Estabilidad</th></tr></thead><tbody id="m-income-rows"><tr><td colspan="6">Calculando con los datos disponibles…</td></tr></tbody></table></div>
+          <p class="m-note">Cómo se ordena: menor mediana de puntaje mínimo = más accesible históricamente; menor variación entre mínimos = más estable; más vacantes oficiales = mayor disponibilidad de plazas. Los componentes se normalizan para comparar carreras de escala compatible. Un dato ausente no se convierte en cero. Arquitectura se separa por su escala distinta.</p>
+          <button id="m-income-report" type="button">Imprimir / guardar Tu Ingreso en PDF</button>
+        </div>
+      </section>
 
       <section id="comparador">
         <h2>Compara con tu carrera</h2>
