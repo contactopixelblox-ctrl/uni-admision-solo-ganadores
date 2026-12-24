@@ -416,7 +416,7 @@ function recommendationFor(n,ex){
   if(baseMin!=null&&candidateMin!=null&&special(base)===special(n)){
     feasibility=clamp(50+(baseMin-candidateMin)*0.25,0,100);
   }
-  var vacancies=rows[n].vac["2026-2"],vacancyScore=50;
+  var vacancies=ex==="2026-2"?rows[n].vac["2026-2"]:null,vacancyScore=50;
   if(vacancies!=null)vacancyScore=clamp(25+vacancies*1.5,0,100);
   return {score:Math.round(affinity*0.55+feasibility*0.30+vacancyScore*0.15),affinity:affinity,feasibility:Math.round(feasibility),vacancies:vacancies,min:candidateMin,baseMin:baseMin};
 }
