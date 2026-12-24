@@ -287,7 +287,7 @@ function drawForecast(){
     return "<tr><td>"+esc(title(n))+"</td><td>"+Math.round(f.last).toLocaleString("es-PE")+"</td><td><b>"+Math.round(f.projected).toLocaleString("es-PE")+"</b></td><td>"+delta+"</td><td>"+Math.round(f.lower)+"–"+Math.round(f.upper)+"</td><td>"+f.n+"</td><td>"+f.coverage+"</td></tr>";
   }).join("");
   host.innerHTML='<div class="m-table-scroll"><table class="m-forecast-table"><thead><tr><th>Carrera</th><th>Último mínimo</th><th>Proyección</th><th>Variación</th><th>Rango orientativo</th><th>Procesos</th><th>Cobertura</th></tr></thead><tbody>'+body+'</tbody></table></div>';
-  note.textContent="Estimación exploratoria para el siguiente proceso comparable: mediana de los cambios recientes entre mínimos, usando hasta 6 procesos. El rango refleja la dispersión de esos cambios; no es un intervalo probabilístico ni predice futuras vacantes o demanda.";
+  note.textContent="Estimación exploratoria para el siguiente proceso comparable: mediana de los cambios recientes entre mínimos, usando hasta 6 procesos. El rango refleja la dispersión de esos cambios; no es un intervalo probabilístico ni predice futuras vacantes o demanda. Los mínimos 2022-1 a 2026-1 incluyen todas las modalidades y 2026-2 solo Ordinario, por lo que la serie no es completamente homogénea.";
 }
 function allocateTargets(scores,total){
   var targets=scores.slice(),current=scores.reduce(function(a,b){return a+b;},0);
