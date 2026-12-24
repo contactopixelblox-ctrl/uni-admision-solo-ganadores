@@ -418,7 +418,7 @@ function recommendationFor(n,ex){
   }
   var vacancies=ex==="2026-2"?rows[n].vac["2026-2"]:null,vacancyScore=50;
   if(vacancies!=null)vacancyScore=clamp(25+vacancies*1.5,0,100);
-  return {score:Math.round(affinity*0.55+feasibility*0.30+vacancyScore*0.15),affinity:affinity,feasibility:Math.round(feasibility),vacancies:vacancies,min:candidateMin,baseMin:baseMin};
+  return {score:Math.round(affinity*0.55+feasibility*0.30+vacancyScore*0.15),affinity:affinity,feasibility:Math.round(feasibility),vacancies:vacancies,min:candidateMin,baseMin:baseMin,sameScale:special(base)===special(n)};
 }
 function recommendationCards(candidates,ex){
   if(!candidates.length)return "<p>No hay alternativas comparables con datos suficientes en "+esc(ex)+".</p>";
@@ -426,13 +426,14 @@ function recommendationCards(candidates,ex){
     var r=recommendationFor(n,ex),reasons=["Afinidad temática "+r.affinity+"/100","Compatibilidad estadística "+r.feasibility+"/100"];
     if(r.vacancies!=null)reasons.push(r.vacancies+" vacantes oficiales de Examen General en 2026-2");
     else reasons.push("vacantes no disponibles para el proceso seleccionado");
-    var diff=r.min!=null&&r.baseMin!=null?(r.min-r.baseMin>0?"+":"")+(r.min-r.baseMin)+" pts frente a la carrera principal":"mínimo no disponible";
-    return '<article class="m-rec-card"><div class="m-rec-head"><b>'+(i+1)+'. '+esc(title(n))+'</b><strong>Índice '+r.score+'/100</strong></div><p>'+esc(reasons.join(" · "))+'</p><small>Mínimo '+esc(ex)+': '+(r.min==null?"—":Math.round(r.min)+" pts")+" · Diferencia: "+esc(diff)+'</small></article>';
+    var diff=!r.sameScale?"no comparable por escala distinta":(r.min!=null&&r.baseMin!=null?(r.min-r.baseMin>0?"+":"")+(r.min-r.baseMin)+" pts frente a la carrera principal":"mínimo no disponible");
+    var minText=r.min==null?"—":(r.sameScale?Math.round(r.min)+" pts":"escala distinta");
+    return '<article class="m-rec-card"><div class="m-rec-head"><b>'+(i+1)+'. '+esc(title(n))+'</b><strong>Índice '+r.score+'/100</strong></div><p>'+esc(reasons.join(" · "))+'</p><small>Mínimo '+esc(ex)+': '+minText+" · Diferencia: "+esc(diff)+'</small></article>';
   }).join("")+'</div>';
 }
 function drawAlternatives(){
   var ex=el("m-exam").value,faculty=facultad(base);
-  var all=Object.keys(rows).filter(function(n){return n!==base&&rows[n].min[ex]!=null&&special(n)===special(base);});
+  var all=Object.keys(rows).filter(function(n){return n!==base&&rows[n].min[ex]!=null;});
   var formal=all.filter(function(n){return facultad(n)===faculty;});
   var other=all.filter(function(n){return facultad(n)!==faculty;});
   formal.sort(function(a,b){return recommendationFor(b,ex).score-recommendationFor(a,ex).score;});
