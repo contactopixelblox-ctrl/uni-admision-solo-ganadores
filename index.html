@@ -3,30 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admisión UNI en cifras</title>
-<meta name="description" content="Estadísticas agregadas y anónimas de los procesos de admisión de la Universidad Nacional de Ingeniería (UNI): postulantes, ausentismo, puntajes por prueba, especialidad y modalidad, comparativas entre carreras y mercado laboral.">
+<title>Mi ruta UNI · cortes por carrera</title>
+<meta name="description" content="Compara los puntajes mínimos de ingreso a la UNI por carrera en 10 exámenes, revisa tu segunda opción y descarga los datos. Proyecto independiente.">
+<meta name="theme-color" content="#14365c">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="uni-seal.png">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NMFHSDRJD6"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-NMFHSDRJD6');
-</script>
-<meta property="og:type" content="website">
-<meta property="og:title" content="Admisión UNI en cifras">
-<meta property="og:description" content="Postulantes, ausentismo, puntajes de cierre por carrera, vacantes CEPRE y salarios referenciales del proceso de admisión UNI. Estadísticas agregadas, sin datos personales, actualizadas cada 12 horas.">
-<meta property="og:url" content="https://unimauro.github.io/uni-admision-stats/">
-<meta property="og:image" content="https://unimauro.github.io/uni-admision-stats/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="es_PE">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Admisión UNI en cifras">
-<meta name="twitter:description" content="Estadísticas abiertas del proceso de admisión UNI: ausentismo, cierres por carrera, vacantes CEPRE y más. Sin datos personales.">
-<meta name="twitter:image" content="https://unimauro.github.io/uni-admision-stats/og.png">
+<link rel="apple-touch-icon" href="sello-192.png">
+<script>window.gtag=function(){};</script>
 <style>
 :root{
   color-scheme: light;
@@ -338,14 +321,16 @@ footer.page-foot p.ecosistema a{display:inline-block; margin:2px 0; font-weight:
 .sidebar .theme-toggle{position:absolute; top:24px; right:16px}
 .sidebar{position:fixed}
 </style>
+<link rel="stylesheet" href="mejoras.css">
 </head>
 <body>
 <div class="layout">
   <aside class="sidebar" aria-label="Navegación">
-    <div class="brand"><span class="uni">UNI</span> en cifras</div>
-    <div class="brand-sub">Admisión · estadísticas abiertas</div>
+    <div class="brand"><img src="sello.svg" alt="" width="56" height="56"><br><span class="uni">Mi ruta</span> UNI</div>
+    <div class="brand-sub">Cortes y opciones por carrera</div>
     <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema claro/oscuro">🌙</button>
     <nav id="side-nav">
+      <a class="nav-link" href="#comparador"><span class="dot" style="background:var(--s1)"></span>Mi comparador</a>
       <a class="nav-link" href="#proceso"><span class="dot" style="background:var(--guinda)"></span>Proceso 2027-1</a>
       <a class="nav-link" href="#examen"><span class="dot" style="background:var(--s1)"></span>Examen 2026-2</a>
       <a class="nav-link" href="#finales"><span class="dot" style="background:var(--a-magenta)"></span>Resultados finales</a>
@@ -362,13 +347,14 @@ footer.page-foot p.ecosistema a{display:inline-block; margin:2px 0; font-weight:
     <div class="side-foot">
       <span id="side-updated"></span><br>
       Fuente: <a href="https://puntajes.admision.uni.edu.pe/" rel="noopener">Admisión UNI</a><br>
-      Estadísticas agregadas; solo el top 10 oficial lleva nombre.
+      Solo el top 10 oficial lleva nombre.
     </div>
   </aside>
 
   <main>
     <nav class="topnav" aria-label="Secciones">
       <button class="theme-toggle" id="theme-toggle-m" aria-label="Cambiar tema claro/oscuro">🌙</button>
+      <a href="#comparador"><span class="dot" style="background:var(--s1)"></span>Comparar</a>
       <a href="#proceso"><span class="dot" style="background:var(--guinda)"></span>2027-1</a>
       <a href="#examen"><span class="dot" style="background:var(--s1)"></span>Examen 2026-2</a>
       <a href="#finales"><span class="dot" style="background:var(--a-magenta)"></span>Finales</a>
@@ -385,36 +371,37 @@ footer.page-foot p.ecosistema a{display:inline-block; margin:2px 0; font-weight:
 
     <div class="shell">
       <header class="site">
-        <h1>Admisión <span class="uni">UNI</span> en cifras</h1>
-        <p class="sub">Estadísticas agregadas y anónimas de los procesos de admisión de la
-        Universidad Nacional de Ingeniería: postulantes, ausentismo, puntajes por prueba y especialidad,
-        comparativas entre carreras y su mercado laboral. Estadísticas agregadas; solo el top 10 oficial lleva nombre.</p>
+        <img src="sello.svg" alt="Sello GM" width="72" height="72">
+        <h1>Mi ruta <span class="uni">UNI</span></h1>
+        <p class="sub">Elige tu carrera, mira cuáles piden más o menos puntaje y arma tu plan B.</p>
         <p class="updated" id="updated">Cargando datos…</p>
       </header>
 
-      <div id="app" class="loading">Cargando estadísticas…</div>
-
-      <section id="apoyo" aria-label="Apoya este proyecto">
-        <div class="card apoyo-card">
-          <div class="apoyo-text">
-            <h3>☕ ¿Te sirvió este tablero?</h3>
-            <p class="sub">Es un proyecto independiente y gratuito. Puedes apoyar su mantenimiento con un café o un Yape.</p>
-            <a class="bmc-btn" href="https://buymeacoffee.com/unimauro" target="_blank" rel="noopener"
-               onclick="gtag('event','support_click',{channel:'bmc',location:'footer'})">☕ Buy me a coffee</a>
-          </div>
-          <div class="yape-box" title="Escanea con Yape">
-            <img src="yape.png" alt="QR de Yape">
-            <span>Yape</span>
+      <section id="comparador">
+        <h2>Compara con tu carrera</h2>
+        <div class="card">
+          <div class="m-controls">
+            <label>Mi carrera<select id="m-base"></select></label>
+            <label>Examen<select id="m-exam"></select></label>
+            <label>Comparar en gráfico con<select id="m-pick"></select></label>
           </div>
         </div>
+        <div class="card"><h3>Evolución del mínimo</h3><p class="m-note" id="m-legend"></p><div id="m-chart-min"></div><h3>Ingresantes</h3><div id="m-chart-ing"></div></div>
+        <div class="card"><h3>Segunda opción</h3><div id="m-second"></div></div>
+        <div class="card m-controls"><button id="m-csv">⬇ Descargar datos (CSV)</button><button id="m-report">⬇ Descargar informe</button></div>
+        <p class="m-note">🔴 pide más de 30 puntos por encima · 🟡 a 30 puntos o menos · 🟢 más de 30 por debajo.<br><b>Ojo:</b> de 2022-1 a 2026-1 el mínimo incluye todas las modalidades; 2026-2 solo el ordinario. Arquitectura usa otra escala.</p>
+        <ul id="m-list"></ul>
       </section>
+
+      <div id="app" class="loading">Cargando estadísticas…</div>
+
+      <section aria-label="Créditos"><div class="card" style="padding:16px"><h3>Créditos</h3><p>Basado en <a href="https://github.com/unimauro/uni-admision-stats" rel="noopener">uni-admision-stats</a>, de <a href="https://github.com/unimauro" rel="noopener">unimauro</a>, autor del tablero original y de la recopilación de datos. Versión modificada por Gerson Mamani.</p></div></section>
 
       <footer class="page-foot">
         <p>Fuente: <a href="https://puntajes.admision.uni.edu.pe/" rel="noopener">publicaciones oficiales
         de la Dirección de Admisión UNI</a>. Los datos se revisan automáticamente cada 12 horas
         durante el proceso de admisión. Salarios referenciales: convocatorias CAS públicas del Estado peruano, vía <a href="https://unimauro.github.io/salariosperu/" rel="noopener">SalariosPerú</a>.</p>
-        <p>Este sitio publica únicamente estadísticas agregadas: no contiene nombres, códigos ni
-        ningún dato personal de postulantes. Proyecto independiente, sin afiliación oficial con la UNI.</p>
+        <p>Muestra estadísticas agregadas; los datos incluyen los nombres del top 10 publicados por la fuente oficial. Proyecto independiente, sin afiliación con la UNI.</p>
         <p class="ecosistema"><strong>Ecosistema de datos abiertos de la UNI:</strong>
         <a href="https://unimauro.github.io/observatorio-uni/#admision" rel="noopener">Ver presupuesto, planilla y proveedores de la UNI en el Observatorio UNI →</a>
         · <a href="https://unimauro.github.io/observatorio-electoral-uni/#/" rel="noopener">Observatorio Electoral UNI: candidatos, resultados y segunda vuelta 2026 →</a></p>
@@ -424,20 +411,6 @@ footer.page-foot p.ecosistema a{display:inline-block; margin:2px 0; font-weight:
 </div>
 
 <div id="tooltip" role="status"></div>
-
-<button id="bot-fab" aria-label="Abrir asistente">💬 Pregunta a la IA</button>
-<div id="bot-panel" role="dialog" aria-label="Asistente IA">
-  <div class="bot-head"><span class="dot"></span><b>Asistente · Admisión UNI</b>
-    <button class="close" id="bot-close" aria-label="Cerrar">×</button></div>
-  <div class="bot-msgs" id="bot-msgs">
-    <div class="msg bot">¡Hola! Pregúntame sobre los datos de este tablero: postulantes, ausentismo, puntajes de cierre, vacantes CEPRE o salarios por carrera. 📊</div>
-  </div>
-  <form class="bot-form" id="bot-form">
-    <input id="bot-input" type="text" maxlength="300" placeholder="Ej. ¿qué carrera tuvo el cierre más alto?" autocomplete="off">
-    <button type="submit" id="bot-send">Enviar</button>
-  </form>
-  <div class="bot-note">Respuestas generadas con IA a partir de los datos del tablero — pueden contener errores.</div>
-</div>
 
 <script>
 (function(){
@@ -2209,156 +2182,6 @@ function markActiveNav(){
 }
 
 /* ---------- bot con ai.tunky ---------- */
-const GATEWAY = "https://ai.tunky.net/v1/chat";
-const BOT_PROJECT = "uni-admision";
-const BOT_TOKEN = "uad_fcb5c8774be517a2998d24972b9b22e1";
-const botHistory = [];
-
-function botContext(stats){
-  if(!stats) return "";
-  try{
-    const p = (stats.ciclo_actual||{}).publicaciones || {};
-    const aa = p["resultados-admision-aptitud-academica-humanidades"];
-    const voc = p["resultados-admision-vocacional"];
-    const mateB = p["resultados-admision-prueba-matematica"];
-    const fqB = p["resultados-admision-prueba-fisica-quimica"];
-    const concB = p["resultados-concurso-admision-2026-2"];
-    const concArqB = p["resultados-concurso-admision-2026-2-arquitectura"];
-    const lima = p["asignacion-vacantes-lima"];
-    const adm = (stats.historico_2026_1||{}).admision;
-    const aus = (stats.historico_2026_1||{}).ausentismo_por_dia;
-    const mer = stats.mercado_laboral_cas;
-    const parts = [];
-    parts.push("Escala 2026-2: cada prueba /600, total 3 pruebas /1800 = nota 20 (N = puntaje÷1800×20; por prueba ÷600×20).");
-    const pe = stats.proceso_en_curso;
-    if(pe && pe.publicaciones){
-      Object.entries(pe.publicaciones).forEach(([k,q])=>{
-        if(!q || !q.puntajes) return;
-        const base = k.includes("simulacro") ? 600 : null;
-        parts.push(`PROCESO ${pe.ciclo} EN CURSO (examen aún no rendido) — ${nombreCortoPub(k,q)}: ${q.total} registrados, ${q.ausentes} ausentes (${q.pct_ausentismo}%), max ${q.puntajes.max}${base?`/${base}`:" (escala no publicada, puntaje crudo)"}, mediana ${q.puntajes.mediana}${(q.top10&&q.top10[0])?`, 1er puesto ${q.top10[0].nombre} (${q.top10[0].puntaje})`:""}.`);
-      });
-    }
-    if(aa) parts.push(`Examen 2026-2 Apt.Académica(10ago): ${aa.total} postulantes, ${aa.ausentes} ausentes (${aa.pct_ausentismo}%), max ${aa.puntajes?.max}, mediana ${aa.puntajes?.mediana}.`);
-    if(mateB) parts.push(`Matemática(12ago): ${mateB.total} postulantes, max ${mateB.puntajes?.max}, mediana ${mateB.puntajes?.mediana}, ausentismo ${mateB.pct_ausentismo}%${(mateB.top10&&mateB.top10[0])?`, 1er puesto ${mateB.top10[0].nombre} (${mateB.top10[0].puntaje})`:""}.`);
-    if(fqB) parts.push(`Física y Química(14ago): ${fqB.total} postulantes, max ${fqB.puntajes?.max}, mediana ${fqB.puntajes?.mediana}, ausentismo ${fqB.pct_ausentismo}%${(fqB.top10&&fqB.top10[0])?`, 1er puesto ${fqB.top10[0].nombre} (${fqB.top10[0].puntaje})`:""}.`);
-    if(voc) parts.push(`Vocacional Arq(8ago): ${voc.total} postulantes, ${voc.ausentes} ausentes.`);
-    if(concB){
-      const espF = concB.por_especialidad||{};
-      const cier = Object.entries(espF).filter(([,d])=>d.min!=null).sort((a,b)=>b[1].min-a[1].min);
-      const top5 = cier.slice(0,5).map(([k,d])=>`${k} cierre ${Math.round(d.min)}`).join(", ");
-      const low3 = cier.slice(-3).map(([k,d])=>`${k} ${Math.round(d.min)}`).join(", ");
-      parts.push(`RESULTADOS FINALES 2026-2 (concurso general): ${concB.total} postulantes, ${concB.ingresantes} ingresantes, puntaje total max ${concB.puntajes?.max}/1800. Cierres más altos: ${top5}. Cierres más bajos: ${low3}.`);
-      if(concB.top10 && concB.top10[0]) parts.push(`1er puesto del concurso 2026-2: ${concB.top10[0].nombre} con ${concB.top10[0].puntaje}/1800${concB.top10[0].carrera?` (${concB.top10[0].carrera})`:""}.`);
-      const espO2 = concB.por_especialidad_ordinario;
-      if(espO2){
-        const nm = Object.entries(espO2).sort((a,b)=>b[1].min-a[1].min).slice(0,5)
-          .map(([k,d])=>`${k} ${(20*d.min/1800).toFixed(2)}`).join(", ");
-        parts.push(`Notas mínimas oficiales 2026-2 (modalidad ordinario, /20): ${nm}. Fórmula N=puntaje÷1800×20 (Arquitectura ÷2400).`);
-      }
-      const mods = Object.entries(concB.por_modalidad||{}).map(([m,d])=>`${m}: ${d.ingresantes}/${d.postulantes}`).join("; ");
-      if(mods) parts.push(`Por modalidad: ${mods}.`);
-    }
-    if(concArqB && concArqB.por_especialidad){
-      const A = concArqB.por_especialidad.ARQUITECTURA, U = concArqB.por_especialidad.URBANISMO;
-      parts.push(`Arquitectura 2026-2: ${A?A.ingresantes:0} ingresantes, cierre ${A?Math.round(A.min):"-"} (escala /2400 incluye vocacional). Urbanismo: ${U?U.ingresantes:0} ingresantes, cierre ${U?Math.round(U.min):"-"} (/1800).`);
-    }
-    if(lima){
-      const esp = lima.por_especialidad||{};
-      const vac = Object.values(esp).reduce((a,d)=>a+d.ingresantes,0);
-      const cierres = Object.entries(esp).sort((a,b)=>b[1].min-a[1].min).slice(0,5)
-        .map(([k,d])=>`${k} ${Math.round(d.min)}`).join(", ");
-      parts.push(`CEPRE Lima 2026: ${lima.total} alumnos con puntaje, ${vac} vacantes asignadas, max ${lima.puntajes?.max}. Cierres más altos: ${cierres}.`);
-    }
-    if(adm){
-      const espA = adm.ingresantes_por_especialidad||{};
-      const cierresA = Object.entries(espA).sort((a,b)=>b[1].min-a[1].min).slice(0,5)
-        .map(([k,d])=>`${k} ${Math.round(d.min)}`).join(", ");
-      parts.push(`Admisión 2026-1: ${adm.total_postulantes} postulantes, ${adm.total_ingresantes} ingresantes. Cierres más altos: ${cierresA}.`);
-    }
-    if(aus) parts.push(`Ausentismo 2026-1 por día: ${Object.values(aus).map(d=>d.pct+"%").join(" → ")}.`);
-    const sh = stats.serie_historica;
-    if(sh && sh.por_proceso){
-      const procs = (sh.procesos && sh.procesos.length ? sh.procesos : Object.keys(sh.por_proceso).sort()).filter(x=>sh.por_proceso[x]);
-      if(procs.length){
-        const resumen = procs.map(x=>{
-          const d = sh.por_proceso[x];
-          return `${x}: ${d.postulantes} post/${d.ingresantes} ing`;
-        }).join("; ");
-        parts.push(`SERIE HISTÓRICA (microdatos oficiales datosabiertos.gob.pe, modalidad ordinario) — ${resumen}.`);
-        const ultimo = procs[procs.length-1];
-        const espU = (sh.por_proceso[ultimo].por_especialidad)||{};
-        const topU = Object.entries(espU).filter(([,d])=>d.nota_min!=null).sort((a,b)=>b[1].nota_min-a[1].nota_min).slice(0,3);
-        if(topU.length){
-          const hist3 = topU.map(([k])=>{
-            const linea = procs.map(x=>{
-              const d = ((sh.por_proceso[x].por_especialidad)||{})[k];
-              return (d && d.nota_min!=null) ? `${x}=${d.nota_min.toFixed(2)}` : null;
-            }).filter(Boolean).join(" ");
-            return `${k}: ${linea}`;
-          }).join(" | ");
-          parts.push(`Notas mínimas de ingreso (/20) por proceso de las carreras más exigentes en ${ultimo} — ${hist3}.`);
-        }
-      }
-    }
-    if(mer){
-      const tops = Object.entries(mer.por_carrera||{}).filter(([,d])=>d.salario)
-        .sort((a,b)=>b[1].salario.mediana-a[1].salario.mediana).slice(0,5)
-        .map(([k,d])=>`${k} S/${Math.round(d.salario.mediana)}`).join(", ");
-      parts.push(`Salarios CAS Estado (mediana): ${tops}.`);
-    }
-    return parts.join(" ");
-  }catch(e){ return ""; }
-}
-
-function botMsg(text, cls){
-  const div = document.createElement("div");
-  div.className = "msg " + cls;
-  div.textContent = text;
-  $("#bot-msgs").appendChild(div);
-  $("#bot-msgs").scrollTop = $("#bot-msgs").scrollHeight;
-  return div;
-}
-
-$("#bot-fab").addEventListener("click", ()=>{
-  $("#bot-panel").classList.add("open");
-  $("#bot-fab").style.display = "none";
-  $("#bot-input").focus();
-});
-$("#bot-close").addEventListener("click", ()=>{
-  $("#bot-panel").classList.remove("open");
-  $("#bot-fab").style.display = "flex";
-});
-$("#bot-form").addEventListener("submit", async e => {
-  e.preventDefault();
-  const input = $("#bot-input"), send = $("#bot-send");
-  const q = input.value.trim();
-  if(!q) return;
-  input.value = ""; send.disabled = true;
-  botMsg(q, "user");
-  const thinking = botMsg("Pensando…", "bot");
-  try{
-    const ctx = botContext(lastStats);
-    const userContent = `DATOS DEL TABLERO: ${ctx}\n\nPREGUNTA: ${q}\n(Responde en máximo 3 frases, solo con estos datos; si no está en los datos, dilo.)`;
-    const messages = [...botHistory.slice(-4), {role:"user", content:userContent}];
-    const r = await fetch(GATEWAY, {
-      method:"POST",
-      headers:{"Content-Type":"application/json","X-Client-Token":BOT_TOKEN},
-      body: JSON.stringify({project:BOT_PROJECT, messages})
-    });
-    if(!r.ok) throw new Error("HTTP " + r.status);
-    const data = await r.json();
-    const reply = (data.reply || "").trim() || "No obtuve respuesta, intenta de nuevo.";
-    thinking.textContent = reply;
-    botHistory.push({role:"user", content:q});
-    botHistory.push({role:"assistant", content:reply});
-  }catch(err){
-    thinking.className = "msg err";
-    thinking.textContent = "El asistente no está disponible en este momento. Intenta más tarde.";
-  }finally{
-    send.disabled = false; input.focus();
-  }
-});
-
 /* ---------- carga ---------- */
 let resizeTimer = null, lastW = window.innerWidth;
 window.addEventListener("resize", () => {
@@ -2382,5 +2205,6 @@ fetch("data/stats.json", {cache:"no-store"})
   });
 })();
 </script>
+<script src="mejoras.js"></script>
 </body>
 </html>

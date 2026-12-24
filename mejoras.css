@@ -1,0 +1,35 @@
+#comparador .card{padding:14px;margin-bottom:12px}
+.m-controls{display:grid;gap:10px}
+.m-controls label{display:grid;gap:4px;font-size:13px;color:var(--ink-2)}
+#comparador select,#comparador button{font:inherit;min-height:48px;border-radius:10px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);padding:8px 10px;width:100%}
+#comparador button{font-weight:650}
+#m-list{list-style:none;padding:0;margin:12px 0}
+.m-row{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;margin-bottom:6px;border-radius:10px;border-left:6px solid var(--axis);background:var(--surface)}
+.m-row small{display:block;color:var(--ink-2);font-size:12px}
+.m-num{text-align:right;flex:none}
+.m-row.rojo{border-left-color:#e34948;background:rgba(227,73,72,.10)}
+.m-row.ambar{border-left-color:#eda100;background:rgba(237,161,0,.14)}
+.m-row.verde{border-left-color:#1baf7a;background:rgba(27,175,122,.10)}
+.m-row.m-base{border-left-color:#2a78d6;background:rgba(42,120,214,.16)}
+#comparador svg{width:100%;height:auto;display:block}
+#comparador svg text{font-size:10px;fill:var(--muted)}
+.m-grid{stroke:var(--grid)}
+.m-line{fill:none;stroke-width:2}
+circle.m-s0{fill:#2a78d6} path.m-s0{stroke:#2a78d6}
+circle.m-s1{fill:#eb6834} path.m-s1{stroke:#eb6834}
+.m-k0{color:#2a78d6} .m-k1{color:#eb6834}
+.m-note{font-size:13px;color:var(--ink-2)}
+@media(min-width:720px){.m-controls{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){
+  .shell{padding:0 12px}
+  .topnav a{padding:10px 14px;font-size:14px}
+  table{font-size:12.5px}
+  header.site{padding-top:18px}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+}
+.m-controls{grid-template-columns:minmax(0,1fr)}
+.m-controls label,#comparador select{min-width:0}
+@media(min-width:720px){.m-controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#app table{display:block;max-width:100%;overflow-x:auto}#app .cards,#app .card{min-width:0;grid-template-columns:minmax(0,1fr)}}
+select,input{max-width:100%}
+@media(max-width:600px){#app select,#app input{width:100%;min-width:0}#app label{min-width:0;max-width:100%}}
