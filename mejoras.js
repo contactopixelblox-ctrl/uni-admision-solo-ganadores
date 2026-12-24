@@ -299,9 +299,27 @@ function report(){
     var d=rows[n],s=status(n,ex);
     return "<tr><td>"+esc(title(n))+"</td><td>"+esc(facultad(n))+"</td><td>"+(d.min[ex]==null?"—":d.min[ex])+"</td><td>"+(d.ing[ex]==null?"—":d.ing[ex])+"</td><td>"+(d.vac[ex]==null?"—":d.vac[ex])+"</td><td>"+(n===base?"Carrera base":esc(s[1]))+"</td></tr>";
   }).join("");
-  var h='<tr><th>Carrera</th><th>Facultad</th><th>Mínimo</th><th>Ingresantes</th><th>Vacantes Examen General</th><th>Comparación</th></tr>'+table;
-  var note=esc(NOTE);
-  save("informe-uni.html",'<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informe de comparación UNI</title><style>body{font:14px/1.5 system-ui,sans-serif;margin:24px;color:#182234}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bbb;padding:7px;text-align:left}th{background:#eef2f7}h1{color:#12365a}</style><h1>Informe comparativo UNI</h1><h2>Carrera base: '+esc(title(base))+'</h2><p>Proceso seleccionado: '+esc(ex)+'</p><table>'+h+'</table><p>'+note+'</p></html>','text/html');
+  var minSvg=el("m-chart-min").querySelector("svg");
+  var ingSvg=el("m-chart-ing").querySelector("svg");
+  var minHtml=minSvg?minSvg.outerHTML:"<p>No hay puntajes comparables disponibles.</p>";
+  var ingHtml=ingSvg?ingSvg.outerHTML:"<p>No hay datos de ingresantes disponibles.</p>";
+  var vacHtml=el("m-chart-vac").innerHTML||"<p>No hay vacantes verificadas para este proceso.</p>";
+  var page='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informe UNI - '+esc(title(base))+'</title><style>'+
+    '@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font:12px/1.45 Arial,sans-serif;color:#172333;margin:0;background:#fff}h1{font-size:25px;margin:0;color:#14365c}h2{font-size:16px;margin:18px 0 8px;color:#14365c}h3{font-size:14px;margin:10px 0 6px}.muted{color:#59697b}.head{border-bottom:3px solid #7d1c35;padding-bottom:12px}.kpis{display:flex;gap:10px;margin:14px 0}.kpi{border:1px solid #d9e0e8;border-radius:8px;padding:9px 12px;min-width:145px}.kpi b{display:block;font-size:18px}.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chart{border:1px solid #d9e0e8;border-radius:8px;padding:10px;break-inside:avoid;overflow:hidden}.chart svg{width:100%;height:auto;max-height:180mm}.chart svg text{font-size:12px;fill:#5d6875}.m-vac-row{margin:8px 0}.m-vac-head{display:flex;justify-content:space-between;gap:10px;font-size:11px;margin-bottom:4px}.m-vac-track{height:10px;background:#e6eaf0;border-radius:20px;overflow:hidden}.m-vac-track span{display:block;height:100%;border-radius:20px}table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:11px}th,td{border:1px solid #cbd3dc;padding:6px;text-align:left}th{background:#edf2f7}tr{break-inside:avoid}.note{font-size:10px;color:#536273;border-top:1px solid #d9e0e8;padding-top:8px}.toolbar{margin:0 0 14px;padding:10px;background:#eef3f8;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}.toolbar button{border:0;border-radius:7px;background:#14365c;color:#fff;padding:9px 14px;font-weight:700}@media print{.toolbar{display:none}.chart{break-inside:avoid}a{color:inherit;text-decoration:none}}'+
+    '</style></head><body><div class="toolbar"><span>Para guardar el informe, selecciona <b>Guardar como PDF</b> en el destino de impresión.</span><button onclick="window.print()">Guardar como PDF</button></div>'+
+    '<header class="head"><h1>Mi ruta UNI · Informe comparativo</h1><div class="muted">Carrera principal: <b>'+esc(title(base))+'</b> · Proceso seleccionado: <b>'+esc(ex)+'</b> · Generado: '+new Date().toLocaleDateString("es-PE")+'</div></header>'+
+    '<div class="kpis"><div class="kpi"><span class="muted">Carreras comparadas</span><b>'+names.length+'</b></div><div class="kpi"><span class="muted">Procesos históricos</span><b>'+exams.length+'</b></div><div class="kpi"><span class="muted">Vacantes oficiales disponibles</span><b>'+Object.keys(rows).filter(function(n){return rows[n].vac[ex]!=null;}).length+'</b></div></div>'+
+    '<h2>Resumen del proceso seleccionado</h2><table><tr><th>Carrera</th><th>Facultad</th><th>Puntaje mínimo</th><th>Ingresantes</th><th>Vacantes Examen General</th><th>Comparación</th></tr>'+table+'</table>'+
+    '<div class="chart-grid"><section class="chart"><h2>Evolución del puntaje mínimo</h2>'+minHtml+'</section><section class="chart"><h2>Ingresantes por proceso</h2>'+ingHtml+'</section></div>'+
+    '<section class="chart" style="margin-top:14px"><h2>Vacantes del Examen General</h2>'+vacHtml+'</section>'+
+    '<p class="note">'+esc(NOTE)+'<br>Vacantes 2026-2: <a href="https://admision.uni.edu.pe/wp-content/uploads/2026/06/CUADRO-VACANTES-2026-2.pdf">Cuadro oficial de Vacantes UNI 2026-2</a>. Las vacantes de otros procesos no se muestran porque no se ha incorporado un cuadro oficial verificable.<br>Proyecto independiente, sin afiliación con la UNI.</p>'+
+    '<script>window.onload=function(){setTimeout(function(){try{window.focus();window.print();}catch(e){}},500)};<\/script></body></html>';
+  var win=window.open("","_blank");
+  if(!win){
+    alert("El navegador bloqueó la ventana del informe. Permite ventanas emergentes para generar el PDF.");
+    return;
+  }
+  win.document.open();win.document.write(page);win.document.close();
 }
 function init(){
   el("m-base").innerHTML=options(base);
