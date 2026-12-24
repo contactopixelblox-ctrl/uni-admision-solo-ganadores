@@ -380,16 +380,23 @@ footer.page-foot p.ecosistema a{display:inline-block; margin:2px 0; font-weight:
       <section id="comparador">
         <h2>Compara con tu carrera</h2>
         <div class="card">
-          <div class="m-controls">
+          <div class="m-controls m-controls-main">
             <label>Mi carrera<select id="m-base"></select></label>
             <label>Examen<select id="m-exam"></select></label>
-            <label>Comparar en gráfico con<select id="m-pick"></select></label>
+            <div class="m-compare-control">
+              <label for="m-filter">Carreras para comparar (hasta 6 en total)</label>
+              <input id="m-filter" type="search" placeholder="Buscar carrera…">
+              <div id="m-picks" class="m-pick-list" aria-label="Seleccionar carreras para comparar"></div>
+              <p class="m-note" id="m-pick-count">La carrera principal se compara con las seleccionadas.</p>
+            </div>
           </div>
         </div>
-        <div class="card"><h3>Evolución del mínimo</h3><p class="m-note" id="m-legend"></p><div id="m-chart-min"></div><h3>Ingresantes</h3><div id="m-chart-ing"></div></div>
-        <div class="card"><h3>Segunda opción</h3><div id="m-second"></div></div>
+        <div class="card"><h3>Evolución del puntaje mínimo</h3><p class="m-note" id="m-legend"></p><div id="m-chart-min"></div></div>
+        <div class="card"><h3>Vacantes del Examen General</h3><p class="m-note" id="m-vac-note"></p><div id="m-chart-vac"></div></div>
+        <div class="card"><h3>Ingresantes por proceso</h3><div id="m-chart-ing"></div></div>
+        <div class="card"><h3>Segunda opción formal</h3><div id="m-second"></div></div>
         <div class="card m-controls"><button id="m-csv">⬇ Descargar datos (CSV)</button><button id="m-report">⬇ Descargar informe</button></div>
-        <p class="m-note">🔴 pide más de 30 puntos por encima · 🟡 a 30 puntos o menos · 🟢 más de 30 por debajo.<br><b>Ojo:</b> de 2022-1 a 2026-1 el mínimo incluye todas las modalidades; 2026-2 solo el ordinario. Arquitectura usa otra escala.</p>
+        <p class="m-note">🔴 Mínimo más de 30 puntos por encima · 🟡 diferencia de 30 puntos o menos · 🟢 más de 30 puntos por debajo.<br><b>Importante:</b> los mínimos históricos de 2022-1 a 2026-1 incluyen todas las modalidades; 2026-2 corresponde al ordinario. Las vacantes solo se muestran cuando existe un cuadro oficial verificado. Arquitectura usa otra escala.</p>
         <ul id="m-list"></ul>
       </section>
 
